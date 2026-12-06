@@ -43,6 +43,12 @@
       "purpose": "any"
     },
     {
+      "src": "/inicio-1.png", 
+      "sides": "1080×1080", 
+      "type": "image/png", 
+      "purpose": "maskable"
+    }, 
+    {
       "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
