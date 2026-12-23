@@ -58,7 +58,7 @@ Se abre desde MiSueldo y funciona en el mismo dispositivo.
 <p align="center">
   <img src="screenshot-mobile.png" alt="MiSueldo en el celular" width="240">
   &nbsp;&nbsp;
-  <img src="screenshot-desktop.png" alt="MiSueldo en escritorio" width="480">
+  <img src="screenshot-desktop.png" alt="MiSueldo: más pantallas" width="240">
 </p>
 
 ---
