@@ -1,62 +1,116 @@
-# 💼 Calculadora Salarial Multipaís (Misueldo = Calculadora de Salario)
+<div align="center">
 
-Aplicación web ligera y adaptable (lista para compilar como **APK** en Android) diseñada para que cualquier trabajador o profesional pueda calcular su salario neto, deducciones y prestaciones sociales de forma precisa según la legislación laboral vigente de su país.
+<img src="inicio.png" alt="MiSueldo · Calculadora de salario neto" width="420">
 
----
+**Calcula tu sueldo neto, guarda tu desprendible y ordena tus finanzas.**
+Gratis, sin registro y sin servidores: tus datos no salen de tu dispositivo.
 
-## 🌍 Países Soportados
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK_para_Android-3B6FE8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/miguelkometa03-hue/Misueldo/releases/latest/download/Misueldo.apk)
 
-Actualmente la herramienta cuenta con motores de cálculo configurados para:
-* 🇲🇽 **México**
-* 🇨🇴 **Colombia**
-* 🇵🇪 **Perú**
-* 🇨🇱 **Chile**
-* 🇦🇷 **Argentina**
+[![Última versión](https://img.shields.io/github/v/release/miguelkometa03-hue/Misueldo?label=versi%C3%B3n&color=5B46C8)](https://github.com/miguelkometa03-hue/Misueldo/releases/latest)
+[![Estrellas](https://img.shields.io/github/stars/miguelkometa03-hue/Misueldo?style=flat&color=3B6FE8)](https://github.com/miguelkometa03-hue/Misueldo/stargazers)
+[![Discusiones](https://img.shields.io/badge/Opina-Discusiones-191C3F)](https://github.com/miguelkometa03-hue/Misueldo/discussions)
 
-*(Próximamente se añadirán más legislaciones de Latinoamérica).*
+*English: free, offline-friendly net-salary calculator (CO, MX, AR, CL, PE) with a financial-resilience companion called Vigía. Android APK in [Releases](https://github.com/miguelkometa03-hue/Misueldo/releases/latest).*
 
----
-
-## ✨ Características Principales
-
-* **Gestión Flexible de Horarios:** Configura el mes, los días trabajados y asigna un **horario diferente para cada día** si tu jornada es rotativa o variable.
-* **Control de Novedades:** Registra fácilmente descansos, permisos remunerados o no remunerados, horas extra y bonificaciones adicionales.
-* **Cálculo Detallado por País:**
-  * Salario base y valor real por hora/día trabajado.
-  * Deducciones obligatorias (salud, pensión, AFP, seguridad social, entre otros).
-  * Prestaciones y beneficios legales (cesantías, intereses a las cesantías, primas, aguinaldos o gratificaciones según corresponda a cada país).
-  * **Total Neto a Pagar**.
-* **Exportación y Envío:** Genera un reporte en **PDF** listo para descargar en tu dispositivo o envíalo directamente a tu contador laboral para su revisión.
-* **Listo para Móvil (Web-to-APK):** Construido en un único archivo HTML limpio y autocontenido (`app-libre_Calculadora-Salario.html`), ideal para empaquetar como aplicación Android mediante herramientas como Capacitor, Cordova o WebView.
+</div>
 
 ---
 
-## 🚀 Cómo Usar la Aplicación
+## 📲 Descarga la app (Android)
 
-1. **Selecciona tu país:** Elige entre México, Colombia, Perú, Chile o Argentina para cargar las reglas laborales correspondientes.
-2. **Define el periodo:** Selecciona el mes y marca los días laborados.
-3. **Personaliza tu jornada:** Ingresa tus horarios (puedes ajustar horas de entrada, salida y descansos día por día) junto con bonificaciones o permisos.
-4. **Calcula y revisa:** Visualiza el desglose completo de devengados, deducciones, prestaciones y el neto final a recibir.
-5. **Descarga o comparte:** Exporta el resumen en formato **PDF** para guardarlo o enviarlo a tu contador.
+1. Entra a **[Releases](https://github.com/miguelkometa03-hue/Misueldo/releases/latest)** y descarga `Misueldo.apk`
+   (o usa el botón azul de arriba).
+2. Ábrelo desde tu teléfono. Android te pedirá permitir la instalación desde el navegador o el gestor de archivos que usaste: es normal, porque la app no viene de Google Play.
+3. Si Google Play Protect muestra un aviso por ser una app de fuente externa, puedes continuar con la instalación.
+4. Abre **MiSueldo** y listo. Funciona sin conexión y sin cuenta.
 
----
+> Descarga el APK solo desde este repositorio. Las actualizaciones se publican como nuevas versiones en la misma página.
 
-## 📱 Compilación a APK (Android)
-
-Al estar desarrollado en HTML estándar (`app-libre_Calculadora-Salario.html`), puedes convertir este proyecto en una APK instalable utilizando cualquiera de estas alternativas:
-
-* **Capacitor / Ionic:** Envuelve el archivo HTML en un proyecto nativo de Android Studio.
-* **Apache Cordova:** Empaqueta los recursos web como aplicación móvil híbrida.
-* **Constructores WebView:** Plataformas como *Website 2 APK Builder* para generación rápida de instaladores `.apk`.
+Más detalles para quien mantiene el proyecto: [`docs/PUBLICAR_APK.md`](docs/PUBLICAR_APK.md).
 
 ---
 
-## ⚠️ Aviso Legal
+## 🧰 Qué incluye
 
-Los cálculos generados por esta aplicación tienen fines informativos y de referencia basados en los parámetros generales de las leyes laborales de cada país. Se recomienda validar los resultados finales con un contador público o especialista laboral antes de realizar liquidaciones oficiales.
+### 💼 MiSueldo: calculadora de salario neto
+- **Cinco países:** 🇨🇴 Colombia, 🇲🇽 México, 🇦🇷 Argentina, 🇨🇱 Chile y 🇵🇪 Perú, con sus reglas laborales y su moneda.
+- **Calendario real:** festivos de cada país, horario distinto para cada día, límite de horas semanales y fecha de inicio del empleo.
+- **Tipos de día:** laborado, descanso, permiso remunerado o no remunerado, incapacidad y licencia.
+- **Horas extra y recargos** con su detalle, bonificaciones y descuentos.
+- **Desprendible de pago** que puedes imprimir o guardar como PDF, y **historial** de cálculos guardados en tu dispositivo.
+- **Análisis de liquidación (Colombia):** cesantías, intereses, prima, vacaciones y, si aplica, indemnización, calculados desde tus desprendibles.
+- Español e inglés.
+
+### 🧭 Vigía: tu vigía financiero
+Se abre desde MiSueldo y funciona en el mismo dispositivo.
+- **Brújula y radar:** un cuestionario sin juicio ("no es un examen, es un mapa") que arma tu radar de resistencia financiera, con pruebas de estrés y horizontes desde hoy hasta 20 años.
+- **Plan de distribución del salario:** referencia 55 % obligatorios, 15 % inversión, 15 % metas, 10 % deudas estratégicas o educación y 5 % ocio. Tú ajustas los porcentajes.
+- **Piloto automático asistido:** reparte tu neto, te dice qué mover y a qué bolsillo, y te deja copiar cada traslado. **Vigía no mueve dinero ni se conecta a bancos.**
+- **Consejos y simuladores:** fondo de emergencia, deuda mala frente a deuda buena, abono extra a deudas.
+- **Asesor conversacional:** responde con un árbol de respuestas sin conexión. Si quieres, conectas tu propia clave de API de IA; sin ella nada sale de tu teléfono.
+- **Respaldo en JSON** de tus datos, sin incluir tu clave.
 
 ---
+
+## 📸 Capturas
+
+<p align="center">
+  <img src="screenshot-mobile.png" alt="MiSueldo en el celular" width="240">
+  &nbsp;&nbsp;
+  <img src="screenshot-desktop.png" alt="MiSueldo en escritorio" width="480">
+</p>
+
+---
+
+## 🔒 Privacidad
+
+- Sin servidores, sin cuentas, sin cookies, sin analítica y sin publicidad.
+- Todo se guarda en el almacenamiento local de tu dispositivo (`localStorage`).
+- La única salida de datos es **opcional**: si en Vigía pones tu propia clave de IA, las preguntas del chat van a ese proveedor. Puedes decidir si incluyen tus cifras exactas.
+- Para llevar tus datos a otro teléfono, usa el respaldo en *Vigía → Mis datos*.
+
+---
+
+## 💬 Tu opinión cuenta
+
+Este proyecto es libre y mejora con lo que tú cuentes.
+
+| Quiero… | Ve aquí |
+|---|---|
+| ⭐ Apoyar el proyecto (voto) | Dale una **estrella** arriba a la derecha de esta página |
+| 👍 Votar qué se construye primero | [Ideas en Discusiones](https://github.com/miguelkometa03-hue/Misueldo/discussions/categories/ideas): reacciona con 👍 a las que te sirvan |
+| 💡 Proponer algo nuevo | [Abrir una sugerencia](https://github.com/miguelkometa03-hue/Misueldo/issues/new?template=sugerencia.yml) |
+| 🐞 Reportar un error o un cálculo que no cuadra | [Reportar un error](https://github.com/miguelkometa03-hue/Misueldo/issues/new?template=error.yml) |
+| 📝 Contar cómo te fue con la app | [Dejar mi opinión](https://github.com/miguelkometa03-hue/Misueldo/issues/new?template=opinion.yml) |
+| 🙋 Hacer una pregunta | [Discusiones](https://github.com/miguelkometa03-hue/Misueldo/discussions) |
+
+Si reportas un cálculo, indica el país, el salario y el periodo; **no publiques datos personales ni desprendibles reales**.
+
+---
+
+## 🗂️ Estructura del repositorio
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | MiSueldo: calculadora, calendario, desprendible e historial |
+| `misueldo-liquidacion.js` | Análisis de liquidación (Colombia) |
+| `vigia.html` | Vigía: radar, plan, piloto automático, consejos y chat |
+| `manifest.json`, `serviceworker.js`, `pwabuilder-sw.js` | Configuración PWA y modo sin conexión |
+| `icon-*.png`, `inicio*.png`, `screenshot-*.png` | Iconos, logo y capturas |
+
+Todo es HTML, CSS y JavaScript sin dependencias de compilación: puedes abrir `index.html` en un navegador y funciona.
+
+## 🛠️ Generar tu propia APK
+
+El proyecto es una PWA empaquetada como APK con [PWABuilder](https://www.pwabuilder.com/). Los pasos para publicar una nueva versión están en [`docs/PUBLICAR_APK.md`](docs/PUBLICAR_APK.md).
+
+---
+
+## ⚠️ Aviso legal
+
+MiSueldo y Vigía son herramientas de **planificación y referencia**. Los cálculos se basan en parámetros generales de la normativa laboral de cada país y pueden no cubrir tu caso (contratos especiales, convenios, cambios recientes de ley). **No reemplazan a un contador, abogado laboral ni asesor financiero o de salud.** Valida los resultados antes de una liquidación oficial.
 
 ## 📄 Licencia
 
-Este proyecto es de uso libre (`app-libre`). Puedes descargarlo, utilizarlo y adaptarlo según tus necesidades.
+Proyecto de **uso libre**: puedes usarlo, estudiarlo y adaptarlo. Si lo reutilizas, se agradece que menciones este repositorio.
