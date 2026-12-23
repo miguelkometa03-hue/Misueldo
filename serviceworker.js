@@ -1,7 +1,9 @@
-const CACHE_NAME = 'calc-salario-v2';
+const CACHE_NAME = 'misueldo-v4';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
+  '/vigia.html',
+  '/misueldo-liquidacion.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',

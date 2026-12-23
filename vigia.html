@@ -115,6 +115,22 @@ details.ai-set[open] summary::after{content:'▴'}
 .pur-summary .k::after{content:''}
 .pur-summary .k-empty{color:var(--mut);font-weight:400;font-style:italic}
 
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600;color:var(--mut);font-size:.78rem}.num{text-align:right}td.ok{color:var(--ok);font-weight:600}td.bad{color:var(--bad);font-weight:700}
+.plan-bar{display:grid;grid-template-columns:120px 1fr 42px;gap:8px;align-items:center;font-size:.85rem;margin:6px 0}.plan-bar i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.plan-bar i b{display:block;height:100%}
+.pbk{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.pbk .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pbk .amt{font-weight:800;font-family:'Montserrat',system-ui,sans-serif}
+.prow{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;margin-top:6px}
+.prow input[type=range]{padding:0;border:0;box-shadow:none;accent-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sumline{font-weight:700;padding:8px 12px;border-radius:12px}.sumline.ok{background:#EAF7F0;color:var(--ok)}.sumline.bad{background:#FBE9EE;color:var(--bad)}
+.alert{border-left:4px solid var(--warn);background:#FFF7E8;padding:9px 12px;border-radius:10px;margin:8px 0;font-size:.88rem}.alert.bad{border-color:var(--bad);background:#FBE9EE}
+.adv{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.adv.sev2{border-left:4px solid var(--bad)}.adv.sev1{border-left:4px solid var(--warn)}.adv p{margin:6px 0 10px;font-size:.9rem}
+.stp{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}
+.btn.sm{padding:7px 12px;font-size:.82rem}
+.disc{font-size:.8rem;color:var(--mut);margin:10px 0 24px}
+.simout{background:var(--accbg);border-radius:12px;padding:12px;margin-top:12px;font-size:.92rem}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
@@ -243,11 +259,14 @@ const G=[
 [['Colchón e inversiones','Cushion and investments'],['Qué tienes disponible si algo falla.','What you have available if something fails.'],[
  ['efe',['Dinero disponible hoy','Cash available today'],'m',['Cuentas, efectivo y fondo de emergencia.','Accounts, cash and emergency fund.']],
  ['mer',['Inversiones que podrías vender en días','Investments you could sell within days'],'m',['Acciones, fondos, CDT, cripto. En una crisis cuentan al 85%.','Stocks, funds, term deposits, crypto. Counted at 85% in a crisis.']],
- ['fsa',['Fondo separado solo para salud','Fund set aside only for health'],'m',['Opcional.','Optional.']]]],
+ ['fsa',['Fondo separado solo para salud','Fund set aside only for health'],'m',['Opcional.','Optional.']],
+ ['invm',['Cuánto aportas cada mes a inversiones','How much you contribute monthly to investments'],'m',['Aportes periódicos. Vacío = 0.','Regular contributions. Empty = 0.']]]],
 [['Deudas','Debt'],['Las deudas caras pesan más que las baratas.','Expensive debt weighs more than cheap debt.'],[
  ['deu',['Saldo de deudas de consumo','Consumer debt balance'],'m',['Tarjetas, libranzas, créditos personales, vehículo.','Cards, payroll loans, personal loans, vehicle.']],
  ['cuo',['Cuota mensual de esas deudas','Monthly payment on that debt'],'m',''],
- ['tde',['Tasa anual de la más cara','Annual rate of the most expensive'],'p',['Está en tu extracto o contrato.','It is on your statement or contract.']]]],
+ ['tde',['Tasa anual de la más cara','Annual rate of the most expensive'],'p',['Está en tu extracto o contrato.','It is on your statement or contract.']],
+ ['deuT',['¿Para qué se usó principalmente esa deuda?','What was that debt mainly used for?'],'s',['Así sabemos si es buena o mala deuda.','So we know whether it is good or bad debt.'],[['Consumo o gusto','Gasto necesario','Negocio o estudio','Finca raíz que genera renta'],['Consumption or leisure','Necessary spending','Business or education','Income-producing property']]],
+ ['pmin',['¿Sueles pagar solo el mínimo de tarjetas o créditos?','Do you usually pay only the minimum on cards or loans?'],'s',['Sin juicio: sirve para elegir el método de pago.','No judgment: it helps choose the payoff method.'],[['No, pago más del mínimo','A veces solo el mínimo','Casi siempre solo el mínimo'],['No, I pay more than the minimum','Sometimes only the minimum','Almost always only the minimum']]]]],
 [['Bienes raíces','Real estate'],['Casas, apartamentos, lotes y locales. Deja en 0 si no tienes.','Houses, apartments, land and shops. Leave 0 if you have none.'],[
  ['inm',['Valor de tus inmuebles','Value of your properties'],'m',['Precio al que podrías venderlos hoy.','Price you could sell them for today.']],
  ['hip',['Saldo de créditos hipotecarios','Mortgage balance'],'m',''],
@@ -361,7 +380,7 @@ function axes(S){
   const pat=S.L+S.M+m.eq+g('vneg');
   if(pat>0)ad('div',100-cl((Math.max(S.L,S.M,m.eq,g('vneg'))/pat-.4)/.6*100));
   if(A.fue!==undefined&&A.fue!=='')ad('ing',100-g('fue')*.8);
-  ad('pro',(+A.seg?30:0)+(g('dep')===0||g('sv')>0?25:0)+(A.test?25:0)+(A.docs?20:0));
+  ad('pro',Math.min(100,(+A.seg?30:0)+(g('dep')===0||g('sv')>0?25:0)+(A.test?25:0)+(A.docs?20:0)+pilotBonus()));
   if(S.V>0){const ltv=S.H/S.V,cob=m.cH+m.ten>0?g('arr')/(m.cH+m.ten):1;ad('inm',(100-cl((ltv-.3)/.5*100)+cl(cob*100))/2)}
   if(A.role!=='emp'&&g('ven')>0){const b=Math.max(0,g('cfj')-g('ven')*(1-g('cli')/100));ad('neg',b>0?g('caj')/b/6*100:100)}
   return o}
@@ -390,6 +409,456 @@ function scen(S){
   if(S.V>0){const f=m.cH+m.ten,r=f>0?S.L/f:Infinity,ltv=S.H/S.V;ad(x('Si tus inmuebles quedan sin arrendar','If your properties sit vacant'),
     x(`Sus costos fijos son ${money(f)} al mes y tu efectivo los cubre ${mo(r)}. Tu deuda es ${Math.round(ltv*100)}% del valor.`,`Their fixed costs are ${money(f)} a month and your cash covers them for ${mo(r)}. Your debt is ${Math.round(ltv*100)}% of value.`),r<3||ltv>.7?2:r<6||ltv>.5?1:0,ltv>.5?x('Una deuda alta sobre el inmueble deja poco margen si el precio baja.','High debt on the property leaves little room if prices fall.'):x('Mantén un fondo propio para vacancias.','Keep your own fund for vacancies.'))}
   return o}
+
+// ===================== PLAN DE DISTRIBUCIÓN (reglas de Vigía) =====================
+const DIST={ess:.55,leis:.05,debt:.15,inv:.15,rest:.10};
+function debtSplit(){
+  const cons=g('deu'),k=(A.deuT===undefined||A.deuT==='')?null:+A.deuT;
+  const isBad=k===null||k<=1;
+  return{
+    badD:isBad?cons:0,prodD:!isBad?cons:0,
+    badPay:isBad?g('cuo'):0,
+    unclassified:k===null&&cons>0,
+    hipProd:g('hip')>0&&g('arr')>0,
+    hipLiv:g('hip')>0&&!(g('arr')>0),
+    yieldPct:g('inm')>0?g('arr')*12/g('inm')*100:0
+  };
+}
+function plan(){
+  const ing=g('ing'),c=C(),gas=c.m.gas,ess=g('ess')||.75*gas,leis=Math.max(0,gas-ess);
+  const debtPay=g('cuo')+g('cuoH'),inv=g('invm'),rest=ing-gas-debtPay-inv;
+  const rows=[
+    {k:'ess',n:x('Gastos necesarios: casa, comida, servicios','Essentials: home, food, utilities'),t:DIST.ess,v:ess,over:true},
+    {k:'leis',n:x('Ocio','Leisure'),t:DIST.leis,v:leis,over:true},
+    {k:'debt',n:x('Deudas y créditos (cuotas)','Debt and loan payments'),t:DIST.debt,v:debtPay,over:true},
+    {k:'inv',n:x('Inversiones diversificadas','Diversified investments'),t:DIST.inv,v:inv,over:false},
+    {k:'rest',n:x('Metas: fondo de emergencia, salud, pensión','Goals: emergency fund, health, pension'),t:DIST.rest,v:Math.max(0,rest),over:false}
+  ].map(r=>Object.assign(r,{target:r.t*ing}));
+  return{ing,rows,rest,debtPay,inv,ess,leis,gas,s:debtSplit(),
+    emergencyTarget:6*ing,emergencyNow:g('efe')+g('fsa'),
+    longTarget:2*ing,longNow:g('mer')};
+}
+function renderPlanCard(){
+  const P=plan();
+  if(!P.ing)return`<div class="card"><h2>${x('Tu plan de distribución','Your distribution plan')}</h2><p class="lead">${x('Pon tu ingreso mensual neto en el cuestionario para ver cómo repartirlo.','Enter your monthly net income in the questionnaire to see how to split it.')}</p></div>`;
+  const stat=r=>{if(r.over)return r.v>r.target*1.05?['bad',x('Por encima','Over')]:r.v<r.target*.95?['ok',x('Bien','Good')]:['ok',x('En meta','On target')];
+    return r.v<r.target*.95?['bad',x('Por debajo','Under')]:['ok',x('En meta','On target')]};
+  const efPct=P.emergencyTarget>0?Math.min(100,P.emergencyNow/P.emergencyTarget*100):0;
+  const lgPct=P.longTarget>0?Math.min(100,P.longNow/P.longTarget*100):0;
+  const s=P.s;
+  return`<div class="card">
+    <h2>${x('Tu plan de distribución','Your distribution plan')}</h2>
+    <p class="lead">${x(`Sobre tu ingreso de ${money(P.ing)} al mes.`,`On your income of ${money(P.ing)} a month.`)}</p>
+    <div style="overflow:auto"><table><thead><tr><th>${x('Concepto','Item')}</th><th class="num">%</th><th class="num">${x('Meta','Target')}</th><th class="num">${x('Tú','You')}</th><th>${x('Estado','Status')}</th></tr></thead><tbody>
+    ${P.rows.map(r=>{const[cl,lab]=stat(r);return`<tr><td>${r.n}</td><td class="num">${Math.round(r.t*100)}%</td><td class="num">${money(r.target)}</td><td class="num">${money(r.v)}</td><td class="${cl}">${lab}</td></tr>`}).join('')}
+    </tbody></table></div>
+    <h3 style="margin:16px 0 6px">${x('Fondo de emergencia (6 meses de ingreso)','Emergency fund (6 months of income)')}</h3>
+    <div class="plan-bar"><span>${money(P.emergencyNow)}</span><i><b style="width:${efPct}%;background:${efPct<100?'var(--warn)':'var(--ok)'}"></b></i><span>${Math.round(efPct)}%</span></div>
+    <p class="note">${x(`Meta: ${money(P.emergencyTarget)}. Cuenta el efectivo y el fondo de salud.`,`Target: ${money(P.emergencyTarget)}. Counts cash and the health fund.`)}</p>
+    <h3 style="margin:16px 0 6px">${x('Inversión a largo plazo (mínimo 2 meses de ingreso)','Long-term investing (minimum 2 months of income)')}</h3>
+    <div class="plan-bar"><span>${money(P.longNow)}</span><i><b style="width:${lgPct}%;background:${lgPct<100?'var(--warn)':'var(--ok)'}"></b></i><span>${Math.round(lgPct)}%</span></div>
+    <p class="note">${x(`Meta mínima: ${money(P.longTarget)}.`,`Minimum target: ${money(P.longTarget)}.`)}</p>
+    <h3 style="margin:16px 0 6px">${x('Tu deuda, clasificada','Your debt, classified')}</h3>
+    <div class="pur-summary">
+      <div class="k">${x('Deuda mala (consumo, gusto o gasto)','Bad debt (consumption, leisure or spending)')}</div><div class="v">${money(s.badD)}${s.unclassified?` <span class="note">${x('(sin clasificar: se trata como mala)','(unclassified: treated as bad)')}</span>`:''}</div>
+      <div class="k">${x('Deuda buena (negocio, estudio o inmueble que renta)','Good debt (business, education or rental property)')}</div><div class="v">${money(s.prodD)}</div>
+      ${g('hip')>0?`<div class="k">${x('Finca raíz','Real estate')}</div><div class="v">${s.hipProd?x('Inmueble que genera renta','Income-producing property'):x('Vivienda propia','Own home')} · ${x('cuota','payment')} ${money(g('cuoH'))} ${x('(máximo recomendado','(recommended max')} ${money(.3*P.ing)} = 30%)</div>`:''}
+    </div>
+    <h3 style="margin:16px 0 6px">${x('Orden en el que avanzamos','Order we follow')}</h3>
+    <ol style="margin:0 0 8px 18px;padding:0;font-size:.92rem;line-height:1.7">
+      <li>${x(`Fondo de emergencia: ${money(P.emergencyTarget)} (6 meses de ingreso).`,`Emergency fund: ${money(P.emergencyTarget)} (6 months of income).`)}</li>
+      <li>${x('Pagar la deuda mala, empezando por la tasa más alta.','Pay bad debt, starting with the highest rate.')}</li>
+      <li>${x('Salud y pensión (10% de tu ingreso).','Health and pension (10% of your income).')}</li>
+      <li>${x(`Inversión mínima: ${money(P.longTarget)} (2 meses de ingreso).`,`Minimum investment: ${money(P.longTarget)} (2 months of income).`)}</li>
+      <li>${x('Inversión diversificada (15% de tu ingreso).','Diversified investing (15% of your income).')}</li>
+    </ol>
+    <p class="note">${x('Regla: no puede existir deuda mala e inversiones al mismo tiempo, salvo que la deuda sea la inversión. Finca raíz: cuota máxima 30% de tu ingreso fijo.','Rule: bad debt and investments cannot coexist, unless the debt is the investment. Real estate: payment capped at 30% of your fixed income.')}</p>
+  </div>`}
+
+// ===================== PILOTO AUTOMÁTICO VIGÍA =====================
+// Idea: el dinero que no se separa solo, se gasta. Este módulo reparte el ingreso apenas llega
+// y guía cada traslado (ejecución asistida). Vigía NO mueve dinero ni guarda claves bancarias.
+const PILOT_KEY='vigia-pilot-v1',NETO_KEY='misueldo-neto-v1',CTYS=['CO','MX','AR','CL','PE'];
+// Tope de usura para crédito de consumo (Superfinanciera, % E.A.). Cambia cada mes: verifícalo.
+const USURA_REF={cons:29.27,per:'dic 2026'};
+const PBUCK=[
+  ['ess',['Gastos obligatorios','Essential expenses'],['casa, comida, servicios, transporte','home, food, utilities, transport']],
+  ['inv',['Inversión y largo plazo','Investing and long term'],['CDT, fondos, el futuro que construyes','CDs, funds, the future you are building']],
+  ['met',['Metas y objetivos','Goals and objectives'],['fondo de emergencia, salud, pensión, metas','emergency fund, health, pension, goals']],
+  ['deb',['Deudas estratégicas o educación','Strategic debt or education'],['cuotas que producen ingreso o te forman','payments that earn income or build skills']],
+  ['oci',['Ocio consciente','Mindful leisure'],['lo que disfrutas, sin culpa','what you enjoy, guilt-free']]
+];
+const PDEF_PCT={ess:55,inv:15,met:15,deb:10,oci:5};
+const DESTS=['Nequi','Daviplata','Nu (Cajitas / Tarros)','RappiCuenta (Bolsillos / Bóvedas)','Bold','Bancolombia','Otro banco','CDT / Fondo de inversión','Efectivo / otro'];
+const DHINT={'Nequi':['bolsillo o meta','pocket or goal'],'Daviplata':['bolsillo','pocket'],'Nu (Cajitas / Tarros)':['cajita o tarro','box or jar'],'RappiCuenta (Bolsillos / Bóvedas)':['bolsillo o bóveda','pocket or vault'],'Bold':['cuenta','account'],'Bancolombia':['cuenta o producto','account or product'],'Otro banco':['cuenta o producto','account or product'],'CDT / Fondo de inversión':['CDT o fondo','CD or fund'],'Efectivo / otro':['sobre o lugar','envelope or place']};
+const DISC=()=>x('Vigía es una herramienta de planificación y no reemplaza a un asesor financiero, legal o de salud.','Vigía is a planning tool and does not replace a financial, legal or health advisor.');
+const PDEF=()=>({inc:0,manual:false,pct:Object.assign({},PDEF_PCT),dest:{},ref:{},mode:'suggest',consent:false,done:{},log:[]});
+let PILOT=PDEF();
+try{
+  const o=JSON.parse(ls.get(PILOT_KEY)||'{}');
+  PILOT=Object.assign(PDEF(),o);
+  PILOT.pct=Object.assign({},PDEF_PCT,o.pct||{});
+  Object.keys(PILOT.pct).forEach(k=>{PILOT.pct[k]=cl(Math.round(+PILOT.pct[k]||0),0,100)});
+  ['dest','ref','done'].forEach(k=>{if(!PILOT[k]||typeof PILOT[k]!=='object')PILOT[k]={}});
+  if(!Array.isArray(PILOT.log))PILOT.log=[];
+}catch(e){PILOT=PDEF()}
+// El reparto del plan del radar se lee de aquí: una sola regla en toda la app.
+function syncDist(){const p=PILOT.pct;DIST.ess=p.ess/100;DIST.leis=p.oci/100;DIST.debt=p.deb/100;DIST.inv=p.inv/100;DIST.rest=p.met/100}
+syncDist();
+const savePilot=()=>{ls.set(PILOT_KEY,JSON.stringify(PILOT));syncDist()};
+const pSum=()=>PBUCK.reduce((s,b)=>s+(+PILOT.pct[b[0]]||0),0);
+const ymNow=()=>new Date().toISOString().slice(0,7);
+
+// ---------- ingreso: Misueldo → cuestionario → manual ----------
+function misNeto(){
+  try{const o=JSON.parse(localStorage.getItem(NETO_KEY)||'null');
+    if(o&&o.neto>0&&o.cty===CTYS[+A.mon||0])return{n:Math.round(o.neto),per:o.period||''}}catch(e){}
+  return null;
+}
+function incSource(){
+  if(PILOT.manual&&PILOT.inc>0)return'manual';
+  if(misNeto())return'misueldo';
+  return g('ing')>0?'quiz':'none';
+}
+function pilotInc(){
+  const s=incSource();
+  return s==='manual'?PILOT.inc:s==='misueldo'?misNeto().n:s==='quiz'?g('ing'):0;
+}
+function pilotItems(){
+  const inc=pilotInc();
+  return PBUCK.map(b=>{const p=+PILOT.pct[b[0]]||0;
+    return{id:b[0],n:tt(b[1]),sub:tt(b[2]),pct:p,amt:Math.round(inc*p/100),dest:PILOT.dest[b[0]]||'',ref:PILOT.ref[b[0]]||''}});
+}
+function pilotStep(it){
+  const h=it.dest&&DHINT[it.dest]?tt(DHINT[it.dest]):x('cuenta','account'),r=it.ref?` «${it.ref}»`:'';
+  if(it.id==='ess')return x(`Deja ${money(it.amt)} en ${it.dest||'tu cuenta principal'} para los gastos del mes.`,`Keep ${money(it.amt)} in ${it.dest||'your main account'} for the month's expenses.`);
+  if(!it.dest)return x(`Elige dónde guardar ${money(it.amt)} para «${it.n}».`,`Choose where to keep ${money(it.amt)} for “${it.n}”.`);
+  return x(`Abre ${it.dest}, entra a tu ${h}${r} y mueve ${money(it.amt)}.`,`Open ${it.dest}, go to your ${h}${r} and move ${money(it.amt)}.`);
+}
+const pilotCopy=it=>`${it.n} | ${it.amt} ${CUR()} | ${it.dest||x('destino sin elegir','destination not chosen')}${it.ref?' · '+it.ref:''} | Vigía ${new Date().toISOString().slice(0,10)}`;
+
+// ---------- FASE 2: orquestador de dispersión ----------
+// Hoy simula la respuesta. Mañana se conecta a TU backend sin cambiar la interfaz.
+// Nunca pongas llaves de API en este archivo: viven en el servidor.
+const PILOT_API={enabled:false,url:''};
+async function ejecutarDispersionAPI(payload){
+  if(!PILOT_API.enabled){
+    await new Promise(r=>setTimeout(r,350));
+    return{ok:true,simulated:true,ref:'SIM-'+Date.now().toString(36),count:payload.transactions.length};
+  }
+  /* Ejemplo de lo que haría tu backend con Wompi Payouts (validar con docs.wompi.co antes de usar):
+     POST https://api.payouts.wompi.co/v2/payouts
+     headers: { 'x-api-key': <llave del comercio>, 'user-principal-id': <UUID del pagador>,
+                'idempotency-key': <único, máx. 64 caracteres>, 'Content-Type': 'application/json' }
+     body: { reference: payload.reference, accountId: <cuenta origen>, paymentType: 'OTHER',
+             transactions: payload.transactions.map(t=>({ key: <llave Bre-B del destino>,
+                amount: t.amount*100,            // en centavos de COP
+                name: <nombre del titular>, email: <correo del titular>, reference: t.bucket })) }
+     Kamin u otro agregador: crear un adaptador con el mismo contrato de entrada/salida. */
+  const r=await fetch(PILOT_API.url,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':payload.reference},body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  return{ok:!!j.ok,simulated:false,ref:j.ref||'',error:j.error};
+}
+async function pilotRun(){
+  const items=pilotItems(),inc=pilotInc();
+  if(!inc||Math.round(pSum())!==100){toast(x('Primero ajusta tu reparto a 100%','First adjust your split to 100%'));return}
+  if(PILOT.mode!=='confirm')return;
+  if(!PILOT.consent){toast(x('Falta tu autorización','Your authorization is missing'));return}
+  if(items.some(i=>i.id!=='ess'&&!i.dest)){toast(x('Elige un destino para cada bolsillo','Choose a destination for each pocket'));return}
+  const ym=ymNow();
+  const payload={reference:'VIGIA-'+ym.replace('-','')+'-'+Date.now().toString(36),currency:CUR(),income:inc,
+    transactions:items.filter(i=>i.id!=='ess').map(i=>({bucket:i.id,amount:i.amt,destination:i.dest,alias:i.ref}))};
+  let res;
+  try{res=await ejecutarDispersionAPI(payload)}catch(e){res={ok:false,error:e.message}}
+  if(!res.ok){toast(x('No se pudo registrar: ','Could not register: ')+(res.error||''));return}
+  PILOT.log.unshift({ts:Date.now(),ym,inc,mode:PILOT.mode,simulated:!!res.simulated,ref:res.ref,consent:true,confirmed:true,
+    items:items.map(i=>({id:i.id,pct:i.pct,amt:i.amt,dest:i.dest}))});
+  PILOT.log=PILOT.log.slice(0,24);PILOT.done={};PILOT.consent=false;
+  if(PILOT.manual&&PILOT.inc>0){A.ing=PILOT.inc;save()}
+  savePilot();
+  toast(x('Reparto registrado. Tu protección sube.','Split registered. Your protection goes up.'));
+  render();
+}
+// Registrar un reparto confirmado suma a Protección (hasta +20) mientras lo mantengas vivo.
+function pilotBonus(){
+  const c=PILOT.log.filter(l=>l.confirmed);
+  if(!c.length)return 0;
+  if(!c.some(l=>Date.now()-l.ts<=36*864e5))return 0;
+  return new Set(c.map(l=>l.ym)).size>=2?20:10;
+}
+
+// ---------- vista del Piloto ----------
+function pilotAlerts(inc){
+  const o=[];if(!inc)return o;
+  const ess=PILOT.pct.ess,pay=g('cuo')+g('cuoH'),r=pay/inc*100;
+  if(ess>60)o.push(['bad',x(`Tus gastos obligatorios pasan de 60% (${ess}%). Revisa qué se puede bajar antes de pensar en repartir más.`,`Your essential expenses go past 60% (${ess}%). See what can come down before splitting more.`)]);
+  if(r>35)o.push(['bad',x(`Tus cuotas de deuda hoy son ${Math.round(r)}% de tu ingreso, por encima del 35% seguro. La prioridad es bajarlas.`,`Your debt payments today are ${Math.round(r)}% of your income, above the safe 35%. Bringing them down is the priority.`)]);
+  else if(r>30)o.push(['warn',x(`Tus cuotas de deuda hoy son ${Math.round(r)}% de tu ingreso. Entre 30% y 35% estás en el borde.`,`Your debt payments today are ${Math.round(r)}% of your income. Between 30% and 35% you are on the edge.`)]);
+  if(r>0&&r>PILOT.pct.deb+.5)o.push(['warn',x(`Hoy pagas ${Math.round(r)}% en cuotas y el reparto le asigna ${PILOT.pct.deb}% a deudas. Mientras no cuadre, el resto se aprieta.`,`Today you pay ${Math.round(r)}% in payments and the split gives debt ${PILOT.pct.deb}%. Until that matches, the rest gets squeezed.`)]);
+  return o;
+}
+function pilotLive(){
+  const inc=pilotInc(),items=pilotItems(),sum=pSum(),ok=Math.round(sum)===100;
+  const sumCls=ok?'ok':'bad',sumTxt=ok?x('Suma 100%','Adds up to 100%'):sum<100?x(`Suma ${sum}%: faltan ${100-sum}%`,`Adds up to ${sum}%: ${100-sum}% missing`):x(`Suma ${sum}%: sobran ${sum-100}%`,`Adds up to ${sum}%: ${sum-100}% too much`);
+  const al=pilotAlerts(inc).map(a=>`<div class="alert ${a[0]}">${a[1]}</div>`).join('');
+  const conf=PILOT.mode==='confirm';
+  const ready=ok&&inc>0&&PILOT.consent&&items.every(i=>i.id==='ess'||i.dest);
+  const steps=items.map(it=>`<div class="stp"><label class="chk" style="margin:0"><input type="checkbox" data-p="done" data-i="${it.id}"${PILOT.done[it.id]?' checked':''}><span>${pilotStep(it)}</span></label><button class="btn sm" type="button" data-p="copy" data-i="${it.id}">${x('Copiar','Copy')}</button></div>`).join('');
+  const hist=PILOT.log.slice(0,5).map(l=>`<div class="stp"><span>${new Date(l.ts).toISOString().slice(0,10)} · ${money(l.inc)}</span><span class="h">${l.simulated?x('simulado','simulated'):''}</span></div>`).join('');
+  const bonus=pilotBonus();
+  return`<div class="sumline ${sumCls}">${sumTxt}</div>${al}
+    <div class="card" style="margin:14px 0 0;border-style:dashed">
+      <h2>${x('Ejecución asistida','Assisted execution')}</h2>
+      <p class="lead">${x('Vigía no mueve tu dinero: te dice exactamente qué mover y adónde, y tú lo haces en tu app en un minuto.','Vigía does not move your money: it tells you exactly what to move and where, and you do it in your app in a minute.')}</p>
+      <div class="roles" style="grid-template-columns:1fr 1fr">
+        <label class="role" style="margin:0;font-weight:400"><input type="radio" name="pmode" data-p="mode" value="suggest" ${!conf?'checked':''} style="width:auto"> <b>${x('Solo sugerencia','Suggestion only')}</b><small>${x('Copias y mueves tú.','You copy and move it yourself.')}</small></label>
+        <label class="role" style="margin:0;font-weight:400"><input type="radio" name="pmode" data-p="mode" value="confirm" ${conf?'checked':''} style="width:auto"> <b>${x('Confirmar y registrar','Confirm and register')}</b><small>${x('Queda en tu historial.','It stays in your history.')}</small></label>
+      </div>
+      ${inc>0?steps:`<p class="note">${x('Pon tu ingreso para ver los pasos.','Enter your income to see the steps.')}</p>`}
+      <div class="acts" style="margin-top:10px"><button class="btn" type="button" data-p="copy-all">${x('Copiar todo','Copy all')}</button></div>
+      ${conf?`<label class="chk" style="margin-top:14px"><input type="checkbox" id="pconsent" data-p="consent"${PILOT.consent?' checked':''}><span>${x('Autorizo registrar este reparto en mi historial. Entiendo que Vigía no mueve dinero en esta fase y que los traslados los hago yo.','I authorize registering this split in my history. I understand Vigía does not move money in this phase and that I make the transfers.')}</span></label>
+      <div class="acts" style="margin-top:12px"><button class="btn s" type="button" data-p="run" id="prun"${ready?'':' disabled'}>${x('Confirmar y registrar','Confirm and register')}</button></div>
+      <p class="h">${x('Modo simulado: no se conecta a ningún banco.','Simulated mode: it does not connect to any bank.')}</p>`:''}
+      ${bonus?`<div class="alert" style="border-color:var(--ok);background:#EAF7F0">${x(`Piloto activo: +${bonus} a tu Protección en el radar.`,`Autopilot active: +${bonus} to your Protection in the radar.`)}</div>`:''}
+      ${hist?`<h3 style="margin:14px 0 4px;font-size:1rem">${x('Tus repartos registrados','Your registered splits')}</h3>${hist}`:''}
+    </div>`;
+}
+function renderPilot(){
+  const inc=pilotInc(),src=incSource(),mis=misNeto();
+  const srcTxt=src==='misueldo'?x('Tomado de Misueldo','Taken from Misueldo'):src==='manual'?x('Editado por ti','Edited by you'):src==='quiz'?x('Del cuestionario','From the questionnaire'):x('Sin ingreso aún','No income yet');
+  const rows=PBUCK.map(b=>{const id=b[0],p=+PILOT.pct[id]||0;
+    return`<div class="pbk"><div class="top"><b>${tt(b[1])}</b><span class="amt" id="pa-${id}">${money(inc*p/100)}</span></div>
+      <div class="h">${tt(b[2])}</div>
+      <div class="prow"><input type="range" min="0" max="100" step="1" value="${p}" id="ps-${id}" data-p="pct" data-i="${id}" aria-label="${esc(tt(b[1]))}"><input type="number" min="0" max="100" inputmode="numeric" value="${p}" id="pn-${id}" data-p="pct" data-i="${id}" aria-label="%"></div></div>`}).join('');
+  const dests=PBUCK.filter(b=>b[0]!=='ess').map(b=>{const id=b[0];
+    return`<div class="pbk"><b>${tt(b[1])}</b><div class="grid2"><div><label for="pd-${id}">${x('Dónde lo guardas','Where you keep it')}</label><select id="pd-${id}" data-p="dest" data-i="${id}"><option value="">${x('Elegir…','Choose…')}</option>${DESTS.map(d=>`<option${PILOT.dest[id]===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div><div><label for="pr-${id}">${x('Alias del bolsillo','Pocket alias')}</label><input id="pr-${id}" data-p="ref" data-i="${id}" maxlength="40" value="${esc(PILOT.ref[id]||'')}" placeholder="${x('Ej.: Fondo 6 meses','E.g.: 6-month fund')}"></div></div></div>`}).join('');
+  app.innerHTML=`${renderTabs('radar')}
+    <div class="acts no-print" style="margin:0 0 10px"><button class="btn sm" type="button" data-p="back">← ${x('Volver al radar','Back to radar')}</button></div>
+    <div class="card">
+      <h2>${x('Piloto automático','Autopilot')}</h2>
+      <p class="lead">${x('Si el dinero no se separa solo, se gasta. Reparte tu sueldo apenas llegue.','If money is not set aside automatically, it gets spent. Split your pay as soon as it arrives.')}</p>
+      <label for="pi-inc">${x('Ingreso neto mensual','Net monthly income')}<span class="h" id="pi-src">${srcTxt}${mis&&src!=='misueldo'?'':''}</span></label>
+      <input id="pi-inc" type="number" inputmode="numeric" min="0" data-p="inc" value="${inc||''}">
+      <div class="acts" style="margin-top:8px">${mis&&src!=='misueldo'?`<button class="btn sm" type="button" data-p="use-mis">${x('Usar el neto de Misueldo','Use the Misueldo net')} (${money(mis.n)})</button>`:''}</div>
+    </div>
+    <div class="card">
+      <h2>${x('Distribuir mi salario','Split my salary')}</h2>
+      <p class="lead">${x('Regla base 55 / 15 / 15 / 10 / 5. Muévela a tu realidad: la suma debe dar 100%.','Base rule 55 / 15 / 15 / 10 / 5. Adapt it to your reality: it must add up to 100%.')}</p>
+      ${rows}
+      <div class="acts"><button class="btn sm" type="button" data-p="reset-pct">${x('Volver a 55/15/15/10/5','Back to 55/15/15/10/5')}</button><button class="btn sm" type="button" data-p="normalize">${x('Ajustar a 100%','Adjust to 100%')}</button></div>
+      <div id="pil-live" style="margin-top:12px">${pilotLive()}</div>
+    </div>
+    <div class="card"><h2>${x('Mis bolsillos','My pockets')}</h2><p class="lead">${x('Elige dónde vive cada parte. Usa un alias, no números completos de cuenta.','Choose where each part lives. Use an alias, not full account numbers.')}</p>${dests}</div>
+    ${renderAdvice(3)}
+    <p class="disc">${DISC()}</p>`;
+}
+function paintPilotNums(){
+  const inc=pilotInc();
+  PBUCK.forEach(b=>{const e=$('pa-'+b[0]);if(e)e.textContent=money(inc*(+PILOT.pct[b[0]]||0)/100)});
+  const l=$('pil-live');if(l)l.innerHTML=pilotLive();
+}
+function normalizePct(){
+  const s=pSum();if(s<=0){PILOT.pct=Object.assign({},PDEF_PCT);return}
+  let tot=0,big='ess';
+  PBUCK.forEach(b=>{const k=b[0];PILOT.pct[k]=Math.round(PILOT.pct[k]*100/s);tot+=PILOT.pct[k];if(PILOT.pct[k]>PILOT.pct[big])big=k});
+  PILOT.pct[big]+=100-tot;
+}
+
+// ---------- consejos por disparadores (poco texto, acción directa) ----------
+function advCtx(){
+  let c={m:{gas:0}};try{c=C()}catch(e){}
+  const ing=pilotInc()||g('ing'),basic=g('ess')||.75*(c.m.gas||0),fund=g('efe')+g('fsa');
+  let pro=100;try{const r=axes(proj(0)).find(r=>r[0]==='pro');if(r)pro=r[2]}catch(e){}
+  const dk=(A.deuT===undefined||A.deuT==='')?null:+A.deuT;
+  let leis=0;try{leis=ing>0?plan().leis/ing*100:0}catch(e){}
+  return{ing,basic,fund,pro,fundMonths:basic>0?fund/basic:0,dk,leis,
+    deuCons:g('deu')>0&&(dk===null||dk<=1),deuStrat:g('deu')>0&&dk!==null&&dk>=2,
+    inv0:g('invm')===0&&ing>0,pmin:+A.pmin||0,
+    active:pilotBonus()>0,yieldPct:g('inm')>0?g('arr')*12/g('inm')*100:0};
+}
+const CONSEJOS_VIGIA=[
+  {id:'fondo',sev:2,when:c=>c.ing>0&&(c.pro<50||(c.basic>0&&c.fundMonths<3)),
+    t:['Primero, tu fondo de emergencia','First, your emergency fund'],
+    b:c=>x(`Hoy cubres ${mo(c.fundMonths)} de gastos básicos. La meta es de 3 a 6 meses: entre ${money(3*c.basic)} y ${money(6*c.basic)}. Un imprevisto sin fondo termina en deuda cara.`,`Today you cover ${mo(c.fundMonths)} of basic expenses. The goal is 3 to 6 months: between ${money(3*c.basic)} and ${money(6*c.basic)}. An emergency without a fund ends in expensive debt.`),
+    a:[['Simular mi fondo','Simulate my fund','sim','fund'],['Abrir conversación','Open conversation','chat','col']]},
+  {id:'consumo',sev:2,when:c=>c.deuCons,
+    t:['Tu deuda de consumo es la más cara','Your consumer debt is the most expensive'],
+    b:c=>{const co=(+A.mon||0)===0,t=g('tde'),over=co&&t>USURA_REF.cons;
+      const uc=String(USURA_REF.cons).replace('.',','),capEs=co?('El tope legal (usura) de consumo es '+uc+'% E.A. en '+USURA_REF.per+(over?': tu tasa lo supera, reclámala a tu entidad. ':'. ')):'';
+      const capEn=co?('The legal cap (usury) for consumer credit is '+USURA_REF.cons+'% E.A. in '+USURA_REF.per+(over?': your rate is above it, dispute it with your lender. ':'. ')):'';
+      return x('Debes '+money(g('deu'))+(t?' a '+t+'% anual':'')+'. '+capEs+'Pide el CAT (costo anual total, con comisiones y seguros): casi siempre es mayor que la tasa que te dicen. Cada abono extra ahorra intereses.',
+        'You owe '+money(g('deu'))+(t?' at '+t+'% a year':'')+'. '+capEn+'Ask for the total annual cost (with fees and insurance): it is almost always higher than the quoted rate. Every extra payment saves interest.')},
+    a:[['Simular abono extra','Simulate extra payment','sim','debt'],['Abrir conversación','Open conversation','chat','deu']]},
+  {id:'estrategica',sev:1,when:c=>c.deuStrat,
+    t:['Deuda estratégica: que rinda más de lo que cuesta','Strategic debt: it must earn more than it costs'],
+    b:c=>c.yieldPct>0&&g('tHi')>0
+      ?x(`Tu inmueble rinde ${c.yieldPct.toFixed(1)}% anual y el crédito cuesta ${g('tHi')}%. ${c.yieldPct>=g('tHi')?'Hoy el retorno supera a la tasa: bien.':'Hoy el retorno no supera a la tasa: no es viable aún.'}`,`Your property yields ${c.yieldPct.toFixed(1)}% a year and the loan costs ${g('tHi')}%. ${c.yieldPct>=g('tHi')?'Today the return beats the rate: good.':'Today the return does not beat the rate: not viable yet.'}`)
+      :x('Una deuda solo es buena si el retorno esperado supera la tasa del crédito. Antes de pedir más, escribe cuánto va a producir y compáralo con lo que cuesta.','A debt is only good if the expected return beats the loan rate. Before borrowing more, write down what it will produce and compare it with what it costs.'),
+    a:[['Abrir conversación','Open conversation','chat','viv']]},
+  {id:'ocio',sev:1,when:c=>c.ing>0&&c.leis>PILOT.pct.oci+.5,
+    t:['Ocio: la regla de las 48 horas','Leisure: the 48-hour rule'],
+    b:c=>x(`Tu ocio es ~${Math.round(c.leis)}% del ingreso y tu meta es ${PILOT.pct.oci}%. No es culpa: antes de una compra de gusto, espera 48 horas. Si sigue importándote, cómprala con tranquilidad; si no, ya ahorraste.`,`Your leisure is ~${Math.round(c.leis)}% of income and your goal is ${PILOT.pct.oci}%. No guilt: before a want-based purchase, wait 48 hours. If you still care, buy it calmly; if not, you already saved.`),
+    a:[['Abrir conversación','Open conversation','chat','oci']]},
+  {id:'inv0',sev:1,when:c=>c.inv0&&!c.active,
+    t:['Empieza con una micro-transferencia','Start with a micro-transfer'],
+    b:c=>{const p=c.ing*.01,r=.06/12,n=120,fv=p*(Math.pow(1+r,n)-1)/r;
+      return x(`Hoy no inviertes cada mes. Separa 1% (${money(p)}) el mismo día que cobras. Al 6% anual durante 10 años, el interés compuesto lo llevaría a unos ${money(fv)} (ejemplo ilustrativo, no garantizado). Lo difícil es empezar, no el monto.`,`Today you do not invest each month. Set aside 1% (${money(p)}) the day you get paid. At 6% a year for 10 years, compound interest would take it to about ${money(fv)} (illustrative, not guaranteed). Starting is the hard part, not the amount.`)},
+    a:[['Configurar mi piloto','Set up my autopilot','pilot',''],['Abrir conversación','Open conversation','chat','inv']]},
+  {id:'minimo',sev:2,when:c=>c.pmin>=1&&g('deu')>0,
+    t:['Pagar solo el mínimo te encadena','Paying only the minimum keeps you chained'],
+    b:c=>x('El pago mínimo casi solo cubre intereses: la deuda dura años. Elige un método y manda todo lo extra a una sola deuda: bola de nieve (la de menor saldo primero) o avalancha (la de mayor tasa primero).','The minimum payment mostly covers interest: the debt lasts years. Pick a method and send everything extra to a single debt: snowball (smallest balance first) or avalanche (highest rate first).'),
+    a:[['Simular pago acelerado','Simulate faster payoff','sim','debt'],['Abrir conversación','Open conversation','chat','deu-aval']]}
+];
+function renderAdvice(max){
+  const c=advCtx();
+  const L=CONSEJOS_VIGIA.filter(k=>{try{return k.when(c)}catch(e){return false}}).sort((p,q)=>q.sev-p.sev).slice(0,max||3);
+  if(!L.length)return'';
+  return`<div class="card"><h2>${x('Consejos para ahora','Advice for now')}</h2><p class="lead">${x('Pocos y concretos. Empieza por el primero.','Few and concrete. Start with the first.')}</p>${L.map(k=>`<div class="adv sev${k.sev}"><b>${tt(k.t)}</b><p>${k.b(c)}</p><div class="acts">${k.a.map(a=>{
+    const l=x(a[0],a[1]);
+    if(a[2]==='chat')return`<button class="btn sm" type="button" data-a="to-chat" data-topic="${a[3]}">${l}</button>`;
+    if(a[2]==='sim')return`<button class="btn sm s" type="button" data-p="open-sim" data-o="${a[3]}">${l}</button>`;
+    return`<button class="btn sm s" type="button" data-p="open-pilot">${l}</button>`}).join('')}</div></div>`).join('')}</div>`;
+}
+function renderPilotCard(){
+  const p=PILOT.pct,b=pilotBonus(),inc=pilotInc();
+  return`<div class="card"><h2>${x('Piloto automático','Autopilot')}</h2>
+    <p class="lead">${x('Separa tu sueldo apenas llega: lo que no se aparta, se gasta.','Set your pay aside as soon as it arrives: what is not set aside gets spent.')}</p>
+    <p class="narrative"><b>${p.ess} / ${p.inv} / ${p.met} / ${p.deb} / ${p.oci}</b> · ${x('obligatorios / inversión / metas / deudas / ocio','essentials / investing / goals / debt / leisure')}${inc?` · ${money(inc)}`:''}</p>
+    ${b?`<p class="note">${x(`Piloto activo: +${b} en Protección.`,`Autopilot active: +${b} in Protection.`)}</p>`:''}
+    <div class="acts"><button class="btn s" type="button" data-p="open-pilot">${x('Configurar mi piloto','Set up my autopilot')}</button></div></div>`;
+}
+
+// ---------- simuladores ----------
+function simDebt(bal,ea,pay,ext){
+  const r=Math.pow(1+ea/100,1/12)-1;
+  const run=p=>{let b=bal,m=0,int=0;while(b>.5&&m<1200){const i=b*r;if(p<=i)return null;int+=i;b=b+i-p;m++}return{m,int}};
+  return{base:run(pay),fast:run(pay+ext),r};
+}
+function renderSim(focus){
+  const inc=pilotInc(),basic=Math.round(g('ess')||.75*((()=>{try{return C().m.gas}catch(e){return 0}})()));
+  const D={bal:g('deu'),ea:g('tde'),pay:g('cuo'),ext:Math.round(inc*.05)};
+  const F={basic,mt:6,cur:g('efe')+g('fsa'),ap:Math.round(inc*PILOT.pct.met/100)};
+  app.innerHTML=`${renderTabs('radar')}
+    <div class="acts no-print" style="margin:0 0 10px"><button class="btn sm" type="button" data-p="back">← ${x('Volver al radar','Back to radar')}</button></div>
+    <div class="card" id="sim-debt"><h2>${x('Simulador de deuda','Debt simulator')}</h2>
+      <p class="lead">${x('Mira cuánto ahorras si abonas un poco más cada mes.','See how much you save by paying a little more each month.')}</p>
+      <div class="grid2"><div><label for="sm-bal">${x('Saldo de la deuda','Debt balance')}</label><input id="sm-bal" type="number" inputmode="decimal" value="${D.bal||''}"></div>
+      <div><label for="sm-ea">${x('Tasa anual (E.A. %)','Annual rate (E.A. %)')}</label><input id="sm-ea" type="number" inputmode="decimal" value="${D.ea||''}"></div>
+      <div><label for="sm-pay">${x('Cuota mensual','Monthly payment')}</label><input id="sm-pay" type="number" inputmode="decimal" value="${D.pay||''}"></div>
+      <div><label for="sm-ext">${x('Abono extra al mes','Extra per month')}</label><input id="sm-ext" type="number" inputmode="decimal" value="${D.ext||''}"></div></div>
+      <div class="simout" id="sm-out-d"></div></div>
+    <div class="card" id="sim-fund"><h2>${x('Proyección de mi fondo de emergencia','My emergency fund projection')}</h2>
+      <p class="lead">${x('Con tu ingreso real, ¿cuándo llegas a la meta?','With your real income, when do you reach the goal?')}</p>
+      <div class="grid2"><div><label for="sm-basic">${x('Gastos básicos al mes','Basic expenses per month')}</label><input id="sm-basic" type="number" inputmode="decimal" value="${F.basic||''}"></div>
+      <div><label for="sm-mt">${x('Meta en meses','Goal in months')}</label><select id="sm-mt"><option value="3">3</option><option value="6" selected>6</option></select></div>
+      <div><label for="sm-cur">${x('Lo que ya tienes','What you already have')}</label><input id="sm-cur" type="number" inputmode="decimal" value="${F.cur||''}"></div>
+      <div><label for="sm-ap">${x('Aporte mensual','Monthly contribution')}</label><input id="sm-ap" type="number" inputmode="decimal" value="${F.ap||''}"></div></div>
+      <div class="simout" id="sm-out-f"></div></div>
+    <p class="disc">${DISC()}</p>`;
+  paintSim();
+  if(focus){const e=$(focus==='fund'?'sim-fund':'sim-debt');if(e&&e.scrollIntoView)e.scrollIntoView()}
+}
+function paintSim(){
+  const v=id=>{const e=$(id);return e?(parseFloat(String(e.value).replace(',','.'))||0):0};
+  const od=$('sm-out-d'),of=$('sm-out-f');
+  if(od){
+    const bal=v('sm-bal'),ea=v('sm-ea'),pay=v('sm-pay'),ext=v('sm-ext');
+    if(bal<=0||pay<=0)od.textContent=x('Pon el saldo y la cuota para simular.','Enter the balance and payment to simulate.');
+    else{const s=simDebt(bal,ea,pay,ext);
+      if(!s.base)od.textContent=x(`Con esa cuota no alcanzas a cubrir ni los intereses (${money(bal*s.r)} al mes): la deuda crece. Sube la cuota por encima de ese valor.`,`With that payment you do not even cover the interest (${money(bal*s.r)} a month): the debt grows. Raise the payment above that.`);
+      else if(!s.fast||ext<=0)od.textContent=x(`Sin abono extra terminas en ${mo(s.base.m)} y pagas ${money(s.base.int)} de intereses. Prueba con un abono extra.`,`Without extra payments you finish in ${mo(s.base.m)} and pay ${money(s.base.int)} in interest. Try an extra payment.`);
+      else od.textContent=x(`Sin abono: ${mo(s.base.m)} y ${money(s.base.int)} de intereses. Con ${money(ext)} extra: ${mo(s.fast.m)} y ${money(s.fast.int)}. Ahorras ${money(s.base.int-s.fast.int)} y terminas ${mo(s.base.m-s.fast.m)} antes.`,`Without extra: ${mo(s.base.m)} and ${money(s.base.int)} in interest. With ${money(ext)} extra: ${mo(s.fast.m)} and ${money(s.fast.int)}. You save ${money(s.base.int-s.fast.int)} and finish ${mo(s.base.m-s.fast.m)} sooner.`)}
+  }
+  if(of){
+    const basic=v('sm-basic'),mt=v('sm-mt')||6,cur=v('sm-cur'),ap=v('sm-ap'),need=basic*mt,miss=Math.max(0,need-cur);
+    if(basic<=0)of.textContent=x('Pon tus gastos básicos para proyectar.','Enter your basic expenses to project.');
+    else if(miss<=0)of.textContent=x(`Ya llegaste: tienes ${money(cur)} y la meta de ${mt} meses es ${money(need)}.`,`You are there: you have ${money(cur)} and the ${mt}-month goal is ${money(need)}.`);
+    else if(ap<=0)of.textContent=x(`Meta: ${money(need)}. Te faltan ${money(miss)}. Define un aporte mensual para ver cuándo llegas.`,`Goal: ${money(need)}. You are ${money(miss)} short. Set a monthly contribution to see when you get there.`);
+    else{const n=Math.ceil(miss/ap),d=new Date();d.setMonth(d.getMonth()+n);
+      of.textContent=x(`Meta: ${money(need)}. Te faltan ${money(miss)}. Con ${money(ap)} al mes llegas en ${mo(n)} (aprox. ${d.toISOString().slice(0,7)}), sin contar intereses.`,`Goal: ${money(need)}. You are ${money(miss)} short. With ${money(ap)} a month you get there in ${mo(n)} (about ${d.toISOString().slice(0,7)}), not counting interest.`)}
+  }
+}
+
+// ---------- respaldo JSON (no incluye tu clave de API) ----------
+const BK_KEYS=['vigia-v1','vigia-chat-v1','vigia-conv-v1','vigia-h','vigia-emo','vigia-lang','vigia-expenses-v1',PILOT_KEY];
+function buildBackup(){
+  const data={};BK_KEYS.forEach(k=>{const v=ls.get(k);if(v!==null&&v!==undefined)data[k]=v});
+  return JSON.stringify({app:'vigia',v:1,exported:new Date().toISOString(),data},null,1);
+}
+function applyBackup(text){
+  let o;try{o=JSON.parse(text)}catch(e){return{ok:false,err:x('El archivo no es un respaldo válido.','The file is not a valid backup.')}}
+  if(!o||o.app!=='vigia'||!o.data||typeof o.data!=='object')return{ok:false,err:x('Este archivo no es un respaldo de Vigía.','This file is not a Vigía backup.')};
+  const keys=Object.keys(o.data).filter(k=>BK_KEYS.includes(k));
+  if(!keys.length)return{ok:false,err:x('El respaldo está vacío.','The backup is empty.')};
+  for(const k of keys){
+    const v=o.data[k];if(typeof v!=='string')return{ok:false,err:x('Datos dañados en '+k,'Damaged data in '+k)};
+    if(k!=='vigia-emo'&&k!=='vigia-lang'){try{JSON.parse(v)}catch(e){return{ok:false,err:x('Datos dañados en '+k,'Damaged data in '+k)}}}
+  }
+  keys.forEach(k=>ls.set(k,o.data[k]));
+  return{ok:true,n:keys.length};
+}
+function renderBackupCard(){
+  return`<div class="card"><h2>${x('Respaldo de mis datos','Backup of my data')}</h2>
+    <p class="narrative">${x('Descarga un archivo con tus respuestas, conversaciones y tu piloto. Tu clave de API nunca se incluye. Úsalo para cambiar de teléfono o guardar una copia.','Download a file with your answers, conversations and autopilot. Your API key is never included. Use it to switch phones or keep a copy.')}</p>
+    <div class="acts"><button class="btn" type="button" data-p="bk-export">${x('Exportar respaldo','Export backup')}</button><button class="btn" type="button" data-p="bk-import">${x('Importar respaldo','Import backup')}</button></div>
+    <input type="file" id="bk-file" accept="application/json,.json" hidden></div>`;
+}
+
+// ---------- eventos del Piloto (aparte del router principal) ----------
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b)return;
+  const p=b.dataset.p,id=b.dataset.i;
+  if(p==='open-pilot'){VIEW='pilot';render();scrollTo(0,0);return}
+  if(p==='open-sim'){VIEW='sim';renderSim(b.dataset.o);return}
+  if(p==='back'){VIEW='radar';render();scrollTo(0,0);return}
+  if(p==='use-mis'){PILOT.manual=false;savePilot();render();return}
+  if(p==='reset-pct'){PILOT.pct=Object.assign({},PDEF_PCT);savePilot();render();return}
+  if(p==='normalize'){normalizePct();savePilot();render();return}
+  if(p==='copy'){const it=pilotItems().find(i=>i.id===id);if(it)copyOut(pilotCopy(it));return}
+  if(p==='copy-all'){copyOut(pilotItems().map(pilotCopy).join('\n'));return}
+  if(p==='run'){pilotRun();return}
+  if(p==='bk-export'){
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildBackup()],{type:'application/json'}));
+    a.download='vigia-respaldo-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+    toast(x('Respaldo descargado','Backup downloaded'));return}
+  if(p==='bk-import'){const f=$('bk-file');if(f)f.click();return}
+});
+async function copyOut(t){
+  if(navigator.clipboard){try{await navigator.clipboard.writeText(t);toast(x('Copiado','Copied'));return}catch(e){}}
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(x('Copiado','Copied'))}catch(e){toast(x('No se pudo copiar','Could not copy'))}
+  ta.remove();
+}
+app.addEventListener('input',e=>{
+  const t=e.target,p=t.dataset&&t.dataset.p,id=t.dataset&&t.dataset.i;
+  if(p==='pct'){
+    const v=cl(Math.round(parseFloat(t.value)||0),0,100);PILOT.pct[id]=v;
+    const s=$('ps-'+id),n=$('pn-'+id);if(s&&s!==t)s.value=v;if(n&&n!==t)n.value=v;
+    savePilot();paintPilotNums();return}
+  if(p==='ref'){PILOT.ref[id]=t.value.slice(0,40);savePilot();paintPilotNums();return}
+  if(t.id&&t.id.startsWith('sm-')&&t.id!=='sm-mt'){paintSim()}
+});
+app.addEventListener('change',e=>{
+  const t=e.target,p=t.dataset&&t.dataset.p,id=t.dataset&&t.dataset.i;
+  if(p==='inc'){const v=Math.max(0,Math.round(parseFloat(t.value)||0));PILOT.inc=v;PILOT.manual=v>0;savePilot();render();return}
+  if(p==='dest'){PILOT.dest[id]=t.value;savePilot();paintPilotNums();return}
+  if(p==='ref'){paintPilotNums();return}
+  if(p==='mode'){PILOT.mode=t.value==='confirm'?'confirm':'suggest';savePilot();paintPilotNums();return}
+  if(p==='consent'){PILOT.consent=!!t.checked;savePilot();paintPilotNums();return}
+  if(p==='done'){PILOT.done[id]=!!t.checked;savePilot();return}
+  if(t.id==='sm-mt'){paintSim();return}
+  if(t.id==='bk-file'&&t.files&&t.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{
+      if(!confirm(x('Esto reemplaza los datos actuales de Vigía en este dispositivo. ¿Continuar?','This replaces the current Vigía data on this device. Continue?')))return;
+      const r=applyBackup(String(fr.result));
+      if(!r.ok){toast(r.err);return}
+      toast(x('Respaldo importado','Backup imported'));setTimeout(()=>location.reload(),600);
+    };
+    fr.readAsText(t.files[0]);
+  }
+});
 
 // ===================== RED FLAGS (incluye coherencia con propósito) =====================
 function redFlags(){
@@ -471,11 +940,31 @@ function redFlags(){
       lever:x('Completa el colchón primero y luego inviertes con calma.',
               'Complete the cushion first, then invest calmly.')});
   }
+  // ----- reglas del plan -----
+  const PL=plan(),ing=PL.ing;
+  if(ing>0&&g('cuoH')>.3*ing)fl.push({sev:2,cat:'viv',
+    msg:x(`La cuota de tu inmueble (${money(g('cuoH'))}) supera el 30% de tu ingreso fijo (${money(.3*ing)}).`,`Your property payment (${money(g('cuoH'))}) exceeds 30% of your fixed income (${money(.3*ing)}).`),
+    lever:x('Antes de seguir con esa cuota, evalúa si la renta del inmueble la cubre o si conviene reestructurar.','Before keeping that payment, check whether the rent covers it or whether restructuring makes sense.')});
+  if(ing>0&&PL.s.badD>0&&(g('invm')>0||g('mer')>0))fl.push({sev:2,cat:'deu',
+    msg:x('Tienes deuda mala e inversiones al mismo tiempo. Eso no debe existir: la tasa de esa deuda casi siempre supera lo que rinde la inversión.','You have bad debt and investments at the same time. That should not exist: that debt rate almost always beats what investing earns.'),
+    lever:x('Pausa los aportes a inversiones y dirige ese dinero a la deuda de mayor tasa.','Pause investment contributions and direct that money to the highest-rate debt.')});
+  if(ing>0&&PL.emergencyNow<PL.emergencyTarget)fl.push({sev:PL.emergencyNow<ing?2:1,cat:'col',
+    msg:x(`Tu fondo de emergencia es ${money(PL.emergencyNow)}. La meta son 6 meses de ingreso (${money(PL.emergencyTarget)}).`,`Your emergency fund is ${money(PL.emergencyNow)}. The goal is 6 months of income (${money(PL.emergencyTarget)}).`),
+    lever:x(`Aparta ${money(Math.max(0,PL.emergencyTarget-PL.emergencyNow)/12)} al mes durante un año para llegar.`,`Set aside ${money(Math.max(0,PL.emergencyTarget-PL.emergencyNow)/12)} a month for a year to get there.`)});
+  if(ing>0&&PL.longNow<PL.longTarget)fl.push({sev:1,cat:'inv',
+    msg:x(`Tu inversión a largo plazo es ${money(PL.longNow)}. El mínimo recomendado son 2 meses de ingreso (${money(PL.longTarget)}).`,`Your long-term investment is ${money(PL.longNow)}. The recommended minimum is 2 months of income (${money(PL.longTarget)}).`),
+    lever:x('Empieza con un aporte fijo mensual, aunque sea pequeño, una vez el fondo de emergencia esté completo.','Start with a fixed monthly contribution, even a small one, once the emergency fund is complete.')});
+  if(PL.s.hipProd&&g('inm')>0){const y=g('arr')*12/g('inm')*100;
+    if(y<g('tHi'))fl.push({sev:1,cat:'viv',
+      msg:x(`Tu inmueble rinde ${y.toFixed(1)}% anual frente a una tasa de ${g('tHi')}%. El crédito cuesta más de lo que produce: no es viable aún.`,`Your property yields ${y.toFixed(1)}% a year against a ${g('tHi')}% rate. The loan costs more than it produces: not viable yet.`),
+      lever:x('Negocia la tasa, sube la renta o reduce el costo del crédito antes de comprar otro.','Negotiate the rate, raise the rent or reduce loan costs before buying another.')});}
   return fl.sort((a,b)=>b.sev-a.sev);
 }
 
 // ===================== ÁRBOL DE DIÁLOGO =====================
 const chipsMain=()=>[
+  [x('Mi plan de distribución','My distribution plan'),'plan'],
+  [x('Mi piloto automático','My autopilot'),'piloto'],
   [x('¿Cómo voy en general?','How am I overall?'),'sit'],
   [x('Quiero dejar de vivir al día','I want to stop living paycheck to paycheck'),'col'],
   [x('Mis deudas me agobian','My debt is overwhelming me'),'deu'],
@@ -485,6 +974,26 @@ const chipsMain=()=>[
 ];
 
 const INT=[
+{id:'plan',t:['Mi plan de distribución','My distribution plan'],k:['plan','distribucion','repartir','presupuesto','budget','split'],f(){
+  const P=plan();
+  if(!P.ing)return{t:x('Necesito tu ingreso mensual para armar el plan. Ponlo en el cuestionario.','I need your monthly income to build the plan. Enter it in the questionnaire.'),c:chipsMain()};
+  const lines=P.rows.map(r=>`• ${r.n}: ${Math.round(r.t*100)}% = ${money(r.target)}${r.v?` (tú: ${money(r.v)})`:''}`).join('\n');
+  return{t:[
+    x(`Con tu ingreso de ${money(P.ing)}, así se reparte un ingreso sano:`,`With your income of ${money(P.ing)}, this is how a healthy income is split:`),
+    lines,
+    x(`El orden en el que te asesoro: 1) fondo de emergencia de 6 meses de ingreso (${money(P.emergencyTarget)}), 2) pagar la deuda mala, 3) salud y pensión, 4) inversión mínima de 2 meses de ingreso (${money(P.longTarget)}), 5) inversión diversificada.`,
+      `The order I advise: 1) emergency fund of 6 months of income (${money(P.emergencyTarget)}), 2) pay bad debt, 3) health and pension, 4) minimum investment of 2 months of income (${money(P.longTarget)}), 5) diversified investing.`),
+    x('Regla que no se negocia: no puede existir deuda mala e inversiones al mismo tiempo, salvo que la deuda sea la inversión (negocio, estudio o inmueble que genera renta).','Rule that is not negotiable: bad debt and investments cannot coexist, unless the debt is the investment (business, education or an income-producing property).')
+  ].join('\n\n'),c:[[x('Mis deudas','My debt'),'deu'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
+{id:'piloto',t:['Mi piloto automático','My autopilot'],k:['piloto','automatico','separar','apartar','bolsillo','autopilot','pocket'],f(){
+  const p=PILOT.pct,inc=pilotInc();
+  return{t:[
+    x('El piloto automático separa tu sueldo apenas llega, porque el dinero que no se aparta se gasta.','The autopilot sets your pay aside as soon as it arrives, because money that is not set aside gets spent.'),
+    x(`Tu reparto hoy: ${p.ess}% obligatorios, ${p.inv}% inversión, ${p.met}% metas, ${p.deb}% deudas y ${p.oci}% ocio${inc?` sobre ${money(inc)}`:''}.`,`Your split today: ${p.ess}% essentials, ${p.inv}% investing, ${p.met}% goals, ${p.deb}% debt and ${p.oci}% leisure${inc?` on ${money(inc)}`:''}.`),
+    x('Ábrelo en Mi radar, tarjeta "Piloto automático": ahí editas los porcentajes, eliges tus bolsillos y copias cada traslado.','Open it in My radar, "Autopilot" card: edit the percentages, choose your pockets and copy each transfer.')
+  ].join('\n\n'),c:[[x('Mi plan de distribución','My distribution plan'),'plan'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
 {id:'sit',t:['¿Cómo voy en general?','How am I overall?'],k:['como voy','diagnostico','resumen','how am i','summary','situacion'],f(c){
   const a=axes(c.S).sort((p,q)=>p[2]-q[2]),fl=redFlags();
   if(!a.length)return{t:x('Completa el cuestionario y vuelve. Necesito tus datos para mirar contigo.','Complete the questionnaire and come back. I need your data to look at this with you.'),c:chipsMain()};
@@ -749,6 +1258,9 @@ function sysPrompt(){
       if(m>0)lines.push('  • '+(e.name||'unnamed')+': '+money(m)+'/month'+(e.essential?' (essential)':''));
     });
   }
+  const PL=plan();
+  if(PL.ing>0){lines.push('','DISTRIBUTION PLAN (rules you must apply; % of net monthly income):');PL.rows.forEach(r=>lines.push('- '+r.k+': actual '+money(r.v)+' vs target '+money(r.target)+' ('+Math.round(r.t*100)+'%)'));lines.push('- emergency fund: '+money(PL.emergencyNow)+' vs target 6 months of income '+money(PL.emergencyTarget),'- long-term investments: '+money(PL.longNow)+' vs minimum 2 months of income '+money(PL.longTarget),'- debt: bad '+money(PL.s.badD)+', good '+money(PL.s.prodD)+'. Rule: bad debt and investments cannot coexist unless the debt is the investment.','- property: payment cap 30% of fixed income; rent yield '+PL.s.yieldPct.toFixed(1)+'%/yr vs mortgage rate '+g('tHi')+'%')}
+  if(PILOT.log.length){const l0=PILOT.log[0];lines.push('','AUTOPILOT: last registered split '+new Date(l0.ts).toISOString().slice(0,10)+' ('+l0.items.map(i=>i.id+' '+i.pct+'%').join(', ')+'); target split now '+PBUCK.map(b=>b[0]+' '+PILOT.pct[b[0]]+'%').join(', '))}
   lines.push('','DETECTED RED FLAGS (highest severity first):');
   if(fl.length){fl.forEach((f,i)=>lines.push((i+1)+'. [sev '+f.sev+'/2] '+f.msg+' → '+f.lever))}
   else lines.push('none detected');
@@ -1034,6 +1546,7 @@ function renderRadar(){
     ${narr?`<div class="card"><p class="narrative">${narr}</p></div>`:''}
     ${renderDiagnosis()}
     <div class="card">${body}</div>
+    ${a.length?renderPlanCard()+renderPilotCard()+renderAdvice(3):''}
     ${stress}
     ${cta}
     <div class="card no-print"><div class="acts">
@@ -1107,6 +1620,7 @@ function renderData(){
         <button class="btn" data-a="reset-all">${x('Borrar todos mis datos','Delete all my data')}</button>
       </div>
     </div>
+    ${renderBackupCard()}
     <div class="card">
       <h2>${x('Inteligencia artificial (opcional)','Artificial intelligence (optional)')}</h2>
       <p class="narrative">${x('Sin clave, Vigía responde con su propio árbol de respuestas. Con tu clave, la IA lee tu brújula, tus gastos y tu diagnóstico, detecta mala gestión y te da un plan personalizado. La clave se guarda solo en este teléfono.','Without a key, Vigía answers from its own response tree. With your key, the AI reads your compass, expenses and diagnosis, detects poor management, and gives you a personalized plan. The key is stored only on this phone.')}</p>
@@ -1135,6 +1649,8 @@ function render(){
   if(VIEW==='purpose')return renderPurpose();
   if(VIEW==='expenses')return renderExpenses();
   if(VIEW==='quiz')return renderQuiz();
+  if(VIEW==='pilot')return renderPilot();
+  if(VIEW==='sim')return renderSim();
   if(VIEW==='radar')return renderRadar();
   if(VIEW==='chat')return renderChat();
   if(VIEW==='history')return renderHistory();
@@ -1170,7 +1686,7 @@ function resetAll(){
   if(!confirm(x('¿Borrar todas tus respuestas, conversaciones, lecturas y gastos de este dispositivo?','Delete all your answers, conversations, readings and expenses from this device?')))return;
   A={role:'emp',mon:0,__done:0,__expensesDone:0,pur_stop:[],pur_be:[],pur_get:'',pur_fear:'',pur_when:'',pur_change:[]};
   CHAT=[];V=[];H=[];EXPENSES=[];EMO_SEL=null;VIEW='checkin';step=0;hz=0;purStep=0;
-  ls.set('vigia-v1','{}');ls.set('vigia-chat-v1','[]');ls.set('vigia-conv-v1','[]');ls.set('vigia-h','[]');ls.set('vigia-expenses-v1','[]');ls.set('vigia-emo','');
+  ls.set('vigia-v1','{}');ls.set('vigia-chat-v1','[]');ls.set('vigia-conv-v1','[]');ls.set('vigia-h','[]');ls.set('vigia-expenses-v1','[]');ls.set('vigia-emo','');PILOT=PDEF();ls.set(PILOT_KEY,'{}');syncDist();
   toast(x('Todo borrado','All deleted'));render();
 }
 function toast(msg){

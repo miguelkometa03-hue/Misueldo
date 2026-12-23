@@ -597,6 +597,8 @@ function calc(){
   const wl=x?x.wks.map(w=>[fmtD(w.a,{day:'numeric',month:'short'})+' – '+fmtD(addD(w.a,6),{day:'numeric',month:'short'}),+w.h.toFixed(1),w.lim,fh(w.o)]):[];
   $('hrs').innerHTML=x?`<h3>${t('hrs_d')}</h3><table><thead><tr><th>${t('wk')}</th><th>${t('wh')}</th><th>${t('wl')}</th><th>${t('wo')}</th></tr></thead><tbody>${wl.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="hint">${t('hsum').replace('{h}',x.hrs.toFixed(1)).replace('{o}',(x.hrs-x.oh).toFixed(1)).replace('{e}',x.oh.toFixed(1)).replace('{n}',fh(x.c.srn[0])).replace('{f}',fh(x.c.srf[0]))}</p>`:'';
   $('net').innerHTML=money(net)+'<small>'+k.cur+'</small>';$('netBox').classList.toggle('bad',net<0);
+  // Vigía lee este neto para repartirlo (mismo dispositivo, sin servidores)
+  try{if(net>0)localStorage.setItem('misueldo-neto-v1',JSON.stringify({neto:Math.round(net),cty,period:$('period').value,t:Date.now()}))}catch(e){}
   $('prov').innerHTML=`<strong>${t('prov')}</strong>`+k.pv.map(y=>`<div><span>${t(y[0])}</span><span>${money(R((y[2]?salDisplay-pDed+incPay+bs:pb)*y[1]))}</span></div>`).join('');
   window._txt=[t('stub'),$('company').value,$('employee').value,$('period').value,'',...L2.map(r=>`${r[0]}: ${r[1]?money(r[1]):'−'+money(r[2])}`),'',...(x?[t('hrs_d')].concat(wl.map(r=>`${r[0]}: ${r[1]} h / ${r[2]} h, ${t('wo')}: ${r[3]} h`),['']):[]),`${t('net')}: ${money(net)} ${k.cur}`].join('\n');
 }
