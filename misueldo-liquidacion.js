@@ -61,7 +61,6 @@ const fmtM=n=>money(Math.round(n));
 
 // ---- Interfaz ----
 const css=document.createElement('style');css.textContent=`
-#lqB{position:fixed;left:16px;bottom:16px;z-index:35;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 20px -10px rgba(25,28,63,.5)}
 #lqO{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:none}
 #lqO.on{display:block}
 #lqO .in{max-width:820px;margin:auto;padding:18px}
@@ -71,13 +70,15 @@ const css=document.createElement('style');css.textContent=`
 #lqO .num{text-align:right}
 #lqO .fx{font-size:.75rem;color:var(--mut)}
 #lqO .ok{color:var(--ok)}#lqO .bad{color:var(--bad);font-weight:700}
+#lqO .vlink{display:inline-block;margin:6px 0;font-weight:700;color:var(--acc)}
 @media print{#lqB,#lqO{display:none!important}}`;document.head.append(css);
 
-const btn=document.createElement('button');btn.id='lqB';btn.type='button';
-const ov=document.createElement('div');ov.id='lqO';ov.setAttribute('role','dialog');document.body.append(ov,btn);
-const setLabel=()=>{btn.textContent=L('Análisis de liquidación','Settlement analysis')};
+const btn=document.createElement('button');btn.id='lqB';btn.type='button';btn.className='tool';
+const ov=document.createElement('div');ov.id='lqO';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.append(ov);(document.getElementById('toolsSlot')||document.body).append(btn);
+const setLabel=()=>{btn.innerHTML=`${L('Análisis de liquidación','Settlement analysis')}<small>${L('Cesantías, prima, vacaciones e indemnización. Solo Colombia.','Severance, bonus, vacation and compensation. Colombia only.')}</small>`};
 const toStr=v=>v===''||v==null?'':String(v);
 
+let autoMsg='';
 function paintForm(){
   const r=calc();
   ov.innerHTML=`<div class="in">
@@ -90,8 +91,8 @@ function paintForm(){
     <label class="chk"><input type="checkbox" data-k="ind"${st.ind?' checked':''}><span>${L('Contrato a término indefinido y despido sin justa causa (incluye indemnización)','Open-ended contract and dismissal without just cause (includes compensation)')}</span></label>
     <p class="note" id="lqD">${r.days?L(`Días trabajados: ${r.days} (base 360).`,`Days worked: ${r.days} (360-day basis).`):L('Pon las dos fechas para calcular.','Enter both dates to calculate.')}</p>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-    <button class="btn" data-l="hist">${L('Cargar mis desprendibles guardados','Load my saved pay stubs')}</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+    <span class="note" style="margin:0;flex:1">${autoMsg}</span>
     <button class="btn" data-l="clr">${L('Limpiar tabla','Clear table')}</button></div>
   <div style="overflow:auto"><table><thead><tr><th>${L('Mes (AAAA-MM)','Month (YYYY-MM)')}</th><th class="num">${L('Básico','Base')}</th><th class="num">${L('Auxilio','Allowance')}</th><th class="num">${L('Variable salarial','Variable pay')}</th></tr></thead><tbody>
   ${rows.map((x,i)=>`<tr><td><input data-r="${i}" data-f="p" value="${esc(toStr(x.p))}" placeholder="2026-01" size="8"></td><td><input data-r="${i}" data-f="b" type="number" value="${toStr(x.b)}"></td><td><input data-r="${i}" data-f="a" type="number" value="${toStr(x.a)}"></td><td><input data-r="${i}" data-f="v" type="number" value="${toStr(x.v)}"></td></tr>`).join('')}
@@ -101,7 +102,8 @@ function paintForm(){
   <div id="lqR">${resultHTML(r)}</div>
   <div id="lqX" hidden></div>
   <p class="note">${L('Esto es una estimación con reglas generales. Las cesantías se consignan al fondo antes del 14 de febrero y se pagan con intereses; la prima se paga en junio y diciembre. Antes de firmar una liquidación, revísala con un abogado laboralista o con el Ministerio del Trabajo.','This is an estimate using general rules. Severance is deposited to the fund by February 14 and pays interest; the bonus is paid in June and December. Before signing a settlement, review it with a labor lawyer or the Ministry of Labor.')}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 40px"><button class="btn solid" data-l="save">${L('Guardar análisis','Save analysis')}</button><button class="btn" data-l="print">${L('Imprimir','Print')}</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px;align-items:center"><button class="btn solid" data-l="save">${L('Guardar análisis','Save analysis')}</button><a class="vlink" href="vigia.html#liquidacion" data-l="tovigia">${L('¿Qué hago con esta plata? Abrir Vigía →','What do I do with this money? Open Vigía →')}</a></div>
+  <p class="note" style="margin:0 0 40px"><a href="#" data-l="print" style="color:var(--mut)">${L('Imprimir esta página','Print this page')}</a></p>
   <div id="lqS"></div></div>`;
   paintSaved()}
 function resultHTML(r){
@@ -127,14 +129,15 @@ ov.addEventListener('input',e=>{const t=e.target;
 ov.addEventListener('change',e=>{if(e.target.dataset.k==='ind'){st.ind=e.target.checked?1:0;paintResult()}});
 ov.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=b.dataset.l;
   if(a==='x')ov.classList.remove('on');
-  if(a==='hist'){if(!fromHistory())alert(L('No hay desprendibles guardados todavía.','No saved pay stubs yet.'));paintForm()}
   if(a==='clr'){blankRows();paid={};paintForm()}
-  if(a==='print')window.print();
-  if(a==='save'){const r=calc();const list=readJ(LK,[]);list.unshift({id:Date.now(),start:st.start,end:st.end,ind:st.ind,rows,paid,total:r.items.reduce((s,i)=>s+i.v,0)});try{localStorage.setItem(LK,JSON.stringify(list.slice(0,20)))}catch(err){}paintSaved()}
+  if(a==='print'){e.preventDefault();window.print()}
+  if(a==='tovigia')saveAnalysis();
+  if(a==='save'){saveAnalysis();paintSaved()}
   if(a==='open'){const s=readJ(LK,[])[+b.dataset.i];if(s){st={start:s.start,end:s.end,ind:s.ind||0};rows=s.rows;paid=s.paid||{};paintForm()}}
   if(a==='del'){const list=readJ(LK,[]);list.splice(+b.dataset.i,1);try{localStorage.setItem(LK,JSON.stringify(list))}catch(err){}paintSaved()}
 });
-btn.onclick=()=>{setLabel();if(!rows.length)blankRows();paintForm();ov.classList.add('on');ov.scrollTop=0};
+function saveAnalysis(){const r=calc();if(!r.days)return;const list=readJ(LK,[]);list.unshift({id:Date.now(),start:st.start,end:st.end,ind:st.ind,rows,paid,total:r.items.reduce((s,i)=>s+i.v,0),items:r.items.map(i=>({id:i.id,v:Math.round(i.v)})),cty:cty});try{localStorage.setItem(LK,JSON.stringify(list.slice(0,20)))}catch(err){}}
+btn.onclick=()=>{setLabel();if(!rows.length){blankRows();const n=fromHistory();autoMsg=n?L(`Cargué ${n} desprendible(s) que guardaste.`,`Loaded ${n} pay stub(s) you saved.`):L('Guarda tus desprendibles en MiSueldo y aparecerán aquí solos.','Save your pay stubs in MiSueldo and they will appear here.')}paintForm();ov.classList.add('on');ov.scrollTop=0;ov.querySelector('[data-l=x]')?.focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
 // cambia de idioma junto con MiSueldo
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{setLabel();if(ov.classList.contains('on'))paintForm()},0)}));

@@ -1,8 +1,8 @@
 # Cómo publicar la APK en GitHub
 
 La APK **no se guarda dentro del código**: se publica como un *Release*. El botón del README apunta a
-`https://github.com/miguelkometa03-hue/Misueldo/releases/latest/download/Misueldo.apk`
-y solo funciona si el Release está **publicado** y tiene adjunto un archivo llamado exactamente `Misueldo.apk`.
+`https://github.com/miguelkometa03-hue/Misueldo/releases/latest/download/MiSueldo.apk`
+y solo funciona si el Release está **publicado** y tiene adjunto un archivo llamado exactamente `MiSueldo.apk`.
 
 ## 1. Generar la APK con PWABuilder
 
@@ -28,14 +28,15 @@ El archivo que baja PWABuilder es un **.zip**. Dentro hay, entre otras cosas, la
 1. En GitHub: **Releases → Draft a new release** (o el lápiz de *Edit* si ya existe).
 2. En **Choose a tag** escribe una versión, por ejemplo `v1.0.0`, y elige **Create new tag**. La etiqueta es el número de versión; **no** el nombre del archivo.
 3. Título: `MiSueldo 1.0.0`.
-4. Renombra la APK a `Misueldo.apk` y **arrástrala a la caja *Attach binaries by dropping them here***. Espera a que termine de subir y aparezca en la lista.
-5. Pulsa **Publish release** (no *Save draft*; un borrador no es visible para nadie).
-6. Comprueba: en la página del Release, bajo **Assets**, debe aparecer una línea `Misueldo.apk` además de *Source code (zip)* y *Source code (tar.gz)*. Si solo ves los dos *Source code*, la APK no se adjuntó.
-7. Abre el botón del README en una ventana privada: debe empezar a descargar el archivo.
+4. Renombra la APK a `MiSueldo.apk` y **arrástrala a la caja *Attach binaries by dropping them here***. Espera a que termine de subir y aparezca en la lista.
+5. **Desmarca "Set as a pre-release"** y deja marcado **"Set as the latest release"**: los pre-releases no cuentan como "latest" y el botón del README daría 404.
+6. Pulsa **Publish release** (no *Save draft*; un borrador no es visible para nadie).
+7. Comprueba: en la página del Release, bajo **Assets**, debe aparecer una línea `MiSueldo.apk` además de *Source code (zip)* y *Source code (tar.gz)*. Si solo ves los dos *Source code*, la APK no se adjuntó.
+8. Abre el botón del README en una ventana privada: debe empezar a descargar el archivo.
 
 ## 3. Instalar en el celular
 
-1. Descarga `Misueldo.apk` desde el Release.
+1. Descarga `MiSueldo.apk` desde el Release.
 2. Ábrelo. Android pedirá permitir la instalación desde esa app (Chrome o Archivos). Es normal.
 3. Si Play Protect avisa, elige **Instalar de todos modos**.
 
@@ -45,7 +46,7 @@ Para que la app abra a pantalla completa, la web debe publicar el archivo `asset
 ## Cada actualización
 
 1. Sube el **version code** en PWABuilder y firma con **la misma llave**.
-2. Crea un Release nuevo (`v1.1.0`, `v1.1.1`…) con el nuevo `Misueldo.apk`.
+2. Crea un Release nuevo (`v1.1.0`, `v1.1.1`…) con el nuevo `MiSueldo.apk`.
 
 ## Activar votos y comentarios
 

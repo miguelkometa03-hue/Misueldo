@@ -136,10 +136,38 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{padding:6px 4px
 
 @media(max-width:560px){.roles{grid-template-columns:1fr}.ax{grid-template-columns:90px 1fr 32px}.emotions{grid-template-columns:1fr}.exp-row{grid-template-columns:1fr 1fr}.exp-row .chk,.exp-row .btn{justify-self:start}}
 @media print{.hero,.nav,.acts,.tabs,.view-tabs,.chat-input,.chat-bar,.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}.big{-webkit-text-fill-color:#2B4FB8}}
+
+.hero .apps{max-width:760px;margin:12px auto 0;display:flex;gap:6px}
+.apps a{color:#C9CCE6;text-decoration:none;font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.apps a[aria-current=page]{background:#fff;color:var(--navy);border-color:#fff}
+.more{position:relative;flex:0 0 auto}
+.more>summary{list-style:none;cursor:pointer;user-select:none;display:inline-block}
+.more>summary::-webkit-details-marker{display:none}
+.more[open]>summary{background:var(--accbg)}
+.more .menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -12px rgba(25,28,63,.45);padding:6px;display:grid;gap:4px;min-width:190px}
+.more .menu .btn{border:0;text-align:left;border-radius:8px;width:100%}
+.ringbox{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:16px;align-items:center;margin:10px 0}
+.ring{width:100%;height:auto;display:block}
+.ring .seg{fill:none;stroke-width:14}
+.ring .rc-s{font-size:7px;fill:var(--mut)}
+.ring .rc-n{font-size:10.5px;font-weight:800;fill:var(--ink);font-family:'Montserrat',system-ui,sans-serif}
+.ring.play .seg{animation:ringIn .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .12s)}
+@keyframes ringIn{from{stroke-dasharray:0 400}}
+.lg-ring{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lg-ring li{display:grid;grid-template-columns:12px 1fr auto 38px;gap:8px;align-items:center;font-size:.86rem}
+.lg-ring i{width:12px;height:12px;border-radius:4px;display:block}
+.lg-ring b{font-family:'Montserrat',system-ui,sans-serif}
+.lg-ring small{color:var(--mut);text-align:right}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700;margin:0 0 4px}
+.back{display:inline-block;margin:0 0 10px;color:var(--acc);font-weight:700;font-size:.88rem;text-decoration:none}
+.mini{background:var(--accbg);padding:10px 12px;border-radius:12px;margin-bottom:12px;font-size:.85rem}
+@media(max-width:480px){.ringbox{grid-template-columns:1fr;justify-items:center}.ring{max-width:210px}.lg-ring{width:100%}}
+@media(prefers-reduced-motion:reduce){.ring.play .seg{animation:none}}
+@media print{.apps{display:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div id="hd"></div></header>
+<header class="hero"><div id="hd"></div><nav class="apps no-print" aria-label="Apps"><a href="./">MiSueldo</a><a href="vigia.html" aria-current="page">Vigía</a></nav></header>
 <main id="app"></main>
 <script>
 const $=id=>document.getElementById(id),app=$('app');
@@ -714,19 +742,95 @@ function renderAdvice(max){
   const c=advCtx();
   const L=CONSEJOS_VIGIA.filter(k=>{try{return k.when(c)}catch(e){return false}}).sort((p,q)=>q.sev-p.sev).slice(0,max||3);
   if(!L.length)return'';
-  return`<div class="card"><h2>${x('Consejos para ahora','Advice for now')}</h2><p class="lead">${x('Pocos y concretos. Empieza por el primero.','Few and concrete. Start with the first.')}</p>${L.map(k=>`<div class="adv sev${k.sev}"><b>${tt(k.t)}</b><p>${k.b(c)}</p><div class="acts">${k.a.map(a=>{
+  return`<div class="card"><h2>${x('Consejos para ahora','Advice for now')}</h2><p class="lead">${x('Pocos y concretos. Empieza por el primero.','Few and concrete. Start with the first.')}</p>${L.map(k=>`<div class="adv sev${k.sev}"><b>${tt(k.t)}</b><p>${k.b(c)}</p><div class="acts">${k.a.filter(a=>a[2]!=='chat'||k.a.length===1).map(a=>{
     const l=x(a[0],a[1]);
     if(a[2]==='chat')return`<button class="btn sm" type="button" data-a="to-chat" data-topic="${a[3]}">${l}</button>`;
     if(a[2]==='sim')return`<button class="btn sm s" type="button" data-p="open-sim" data-o="${a[3]}">${l}</button>`;
     return`<button class="btn sm s" type="button" data-p="open-pilot">${l}</button>`}).join('')}</div></div>`).join('')}</div>`;
 }
 function renderPilotCard(){
-  const p=PILOT.pct,b=pilotBonus(),inc=pilotInc();
-  return`<div class="card"><h2>${x('Piloto automático','Autopilot')}</h2>
-    <p class="lead">${x('Separa tu sueldo apenas llega: lo que no se aparta, se gasta.','Set your pay aside as soon as it arrives: what is not set aside gets spent.')}</p>
-    <p class="narrative"><b>${p.ess} / ${p.inv} / ${p.met} / ${p.deb} / ${p.oci}</b> · ${x('obligatorios / inversión / metas / deudas / ocio','essentials / investing / goals / debt / leisure')}${inc?` · ${money(inc)}`:''}</p>
+  const p=PILOT.pct,b=pilotBonus(),inc=pilotInc(),m=misFull(),src=incSource();
+  const play=ANIM_KEY!=='r|'+inc;ANIM_KEY='r|'+inc;
+  const segs=PBUCK.map(bk=>({n:tt(bk[1]),v:Math.round(inc*(+p[bk[0]]||0)/100)}));
+  const srcTxt=src==='misueldo'&&m?x('De tu desprendible','From your pay stub')+(m.per?' · '+perLabel(m.per):''):src==='manual'?x('Ingreso editado por ti','Income edited by you'):src==='quiz'?x('Ingreso del cuestionario','Income from the questionnaire'):'';
+  const mism=m&&m.cty===CTYS[+A.mon||0]&&!A.__ingMis&&g('ing')>0&&Math.abs(g('ing')-m.n)/m.n>.02
+    ?`<div class="mini">${x(`Tu cuestionario dice ${money(g('ing'))} y tu desprendible en MiSueldo ${money(m.n)}.`,`Your questionnaire says ${money(g('ing'))} and your pay stub in MiSueldo ${money(m.n)}.`)} <button class="btn sm" type="button" data-a="use-mis-ing">${x('Usar el de MiSueldo','Use the MiSueldo one')}</button></div>`:'';
+  return`<div class="card"><h2>${x('Tu sueldo y el piloto automático','Your pay and the autopilot')}</h2>
+    ${inc>0?`<p class="lead">${x('Separa tu sueldo apenas llega: lo que no se aparta, se gasta.','Set your pay aside as soon as it arrives: what is not set aside gets spent.')}</p>${ringBlock(segs,[x('al mes','per month'),inc,money(inc)],play)}`
+      :`<p class="lead">${x('Aún no tengo tu sueldo. ','I do not have your pay yet. ')}<a href="./" style="color:var(--acc);font-weight:700">${x('Calcúlalo en MiSueldo','Calculate it in MiSueldo')}</a>${x(' o ponlo en el cuestionario.',' or enter it in the questionnaire.')}</p>`}
+    ${srcTxt?`<p class="note">${srcTxt}</p>`:''}
+    ${mism}
     ${b?`<p class="note">${x(`Piloto activo: +${b} en Protección.`,`Autopilot active: +${b} in Protection.`)}</p>`:''}
-    <div class="acts"><button class="btn s" type="button" data-p="open-pilot">${x('Configurar mi piloto','Set up my autopilot')}</button></div></div>`;
+    <div class="acts"><button class="btn s" type="button" data-p="open-pilot">${x('Ajustar reparto y bolsillos','Adjust split and pockets')}</button></div></div>`;
+}
+
+// ---------- Conexión con MiSueldo: pantalla «Tu sueldo», anillo animado ----------
+let SUELDO_MODE='sueldo',ANIM_KEY='';
+const RING_COL=['#3B7BF4','#7A4EE1','#1F9D6B','#E6A23C','#E4577F'];
+function misFull(){
+  try{const o=JSON.parse(ls.get(NETO_KEY)||'null');
+    if(o&&o.neto>0&&CTYS.includes(o.cty))return{n:Math.round(o.neto),earned:+o.earned||0,ded:+o.ded||0,cty:o.cty,per:/^\d{4}-\d{2}$/.test(o.period||'')?o.period:'',t:+o.t||0}}catch(e){}
+  return null;
+}
+function misLiq(){
+  try{const a=JSON.parse(ls.get('liquidaciones-v1')||'[]'),q=a[0];
+    if(q&&+q.total>0)return{total:Math.round(+q.total),start:String(q.start||''),end:String(q.end||''),ind:!!q.ind}}catch(e){}
+  return null;
+}
+const perLabel=per=>{try{return new Date(per+'-01T12:00:00').toLocaleDateString(LG?'en':'es',{month:'long',year:'numeric'})}catch(e){return per}};
+function ringBlock(segs,center,play){
+  const R=48,Cc=2*Math.PI*R,live=segs.filter(q=>q.v>0),sum=live.reduce((a,q)=>a+q.v,0)||1;
+  let off=0,body='';
+  live.forEach((q,i)=>{const len=q.v/sum*Cc,dash=Math.max(0.5,len-(live.length>1?2:0));
+    body+=`<circle class="seg" cx="60" cy="60" r="${R}" stroke="${RING_COL[segs.indexOf(q)%5]}" stroke-dasharray="${dash.toFixed(2)} ${(Cc-dash).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" style="--i:${i}"/>`;off+=len});
+  const label=live.map(q=>q.n+' '+Math.round(q.v/sum*100)+'%').join(', ');
+  return`<div class="ringbox"><svg class="ring${play?' play':''}" viewBox="0 0 120 120" role="img" aria-label="${esc(label)}"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><g transform="rotate(-90 60 60)">${body}</g><text x="60" y="55" text-anchor="middle" class="rc-s">${esc(center[0])}</text><text x="60" y="69" text-anchor="middle" class="rc-n" data-count="${+center[1]||0}">${esc(center[2])}</text></svg>
+    <ul class="lg-ring">${live.map(q=>`<li><i style="background:${RING_COL[segs.indexOf(q)%5]}"></i><span>${esc(q.n)}</span><b>${money(q.v)}</b><small>${Math.round(q.v/sum*100)}%</small></li>`).join('')}</ul></div>`;
+}
+function afterRender(){
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm)return;
+  document.querySelectorAll('.ring.play [data-count]').forEach(el=>{
+    const to=+el.dataset.count;if(!(to>0))return;const t0=performance.now(),D=900;
+    const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=money(to*e);if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f)});
+}
+function leaveSueldo(next){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  VIEW=next||(A.__done?'radar':(EMO_SEL?'profile':'checkin'));render();scrollTo(0,0);
+}
+function renderSueldo(){
+  const m=misFull(),l=misLiq(),mode=(SUELDO_MODE==='liq'&&l)?'liq':'sueldo';
+  const play=ANIM_KEY!=='s|'+mode;ANIM_KEY='s|'+mode;
+  const back=`<a class="back" href="./">← ${x('Volver a MiSueldo','Back to MiSueldo')}</a>`;
+  const primary=`<button class="btn s" type="button" data-a="sueldo-go">${A.__done?x('Ver mi radar','See my radar'):x('Medir mi resiliencia (2 min)','Measure my resilience (2 min)')}</button>`;
+  if(mode==='liq'){
+    const P=plan(),need=P.ing>0?Math.max(0,P.emergencyTarget-P.emergencyNow):l.total,bad=P.s.badD;
+    const a=Math.min(l.total,need),b2=Math.min(l.total-a,bad),c3=Math.max(0,l.total-a-b2),gas=P.gas;
+    const segs=[{n:x('Fondo de emergencia','Emergency fund'),v:a},{n:x('Deuda mala','Bad debt'),v:b2},{n:x('Metas e inversión','Goals and investing'),v:c3}];
+    app.innerHTML=`${back}<div class="card sueldo">
+      <p class="eyebrow">${x('Desde tu análisis de liquidación','From your settlement analysis')}</p>
+      <h2>${x('Qué hacer con tu liquidación','What to do with your settlement')}</h2>
+      ${ringBlock(segs,[x('estimada','estimated'),l.total,money(l.total)],play)}
+      ${gas>0?`<p class="note">${x(`Con tus gastos de ${money(gas)} al mes, equivale a unos ${(l.total/gas).toFixed(1).replace('.',',')} meses.`,`With your monthly spending of ${money(gas)}, it equals about ${(l.total/gas).toFixed(1)} months.`)}</p>`:''}
+      <p class="narrative">${x('El fondo de emergencia va primero: es tu puente mientras llega otro ingreso. Después, la deuda mala. Si quedaste sin ingreso, no uses toda la liquidación para pagar deudas.','The emergency fund comes first: it is your bridge until new income arrives. Then bad debt. If you are left without income, do not use the whole settlement to pay debt.')}</p>
+      <p class="note">${x('Es una estimación con reglas generales. Revisa tu liquidación con un abogado laboralista o con el Ministerio del Trabajo antes de firmar.','This is an estimate based on general rules. Review your settlement with a labor lawyer or the Ministry of Labor before signing.')}</p>
+      <div class="nav">${primary}</div>
+    </div><p class="disc">${DISC()}</p>`;
+    return;
+  }
+  if(!m){app.innerHTML=`${back}<div class="card"><h2>${x('Tu sueldo','Your pay')}</h2><p class="lead">${x('Aún no hay un desprendible calculado en MiSueldo. Calcula tu neto y vuelve.','There is no pay stub calculated in MiSueldo yet. Calculate your net pay and come back.')}</p><div class="nav">${primary}</div></div>`;return}
+  const it=PBUCK.map(bk=>{const q=+PILOT.pct[bk[0]]||0;return{id:bk[0],n:tt(bk[1]),pct:q,amt:Math.round(m.n*q/100),dest:PILOT.dest[bk[0]]||'',ref:PILOT.ref[bk[0]]||''}});
+  const segs=it.map(i=>({n:i.n,v:i.amt})),nx=it.find(i=>i.id==='met'&&i.amt>0)||it.find(i=>i.id!=='ess'&&i.amt>0);
+  const dd=m.earned>0&&m.ded>0?x(`De ${money(m.earned)} devengados te descuentan ${money(m.ded)} (${Math.round(m.ded/m.earned*100)}%).`,`Of ${money(m.earned)} earned, ${money(m.ded)} is withheld (${Math.round(m.ded/m.earned*100)}%).`):'';
+  app.innerHTML=`${back}<div class="card sueldo">
+    <p class="eyebrow">${x('Desde tu desprendible','From your pay stub')}${m.per?' · '+esc(perLabel(m.per)):''}</p>
+    <h2>${x('Esto te llega y así lo repartiría tu piloto','This is what you receive and how your autopilot would split it')}</h2>
+    ${ringBlock(segs,[x('te llegan','you receive'),m.n,money(m.n)],play)}
+    ${dd?`<p class="note">${dd}</p>`:''}
+    ${nx?`<p class="narrative"><b>${x('Tu primer paso:','Your first step:')}</b> ${pilotStep(nx)}</p>`:''}
+    <div class="nav">${primary}<button class="btn" type="button" data-a="sueldo-pilot">${x('Ajustar reparto','Adjust split')}</button></div>
+  </div><p class="disc">${DISC()}</p>`;
 }
 
 // ---------- simuladores ----------
@@ -963,6 +1067,7 @@ function redFlags(){
 
 // ===================== ÁRBOL DE DIÁLOGO =====================
 const chipsMain=()=>[
+  [x('Mi sueldo: ¿qué hago con él?','My pay: what do I do with it?'),'sueldo'],
   [x('Mi plan de distribución','My distribution plan'),'plan'],
   [x('Mi piloto automático','My autopilot'),'piloto'],
   [x('¿Cómo voy en general?','How am I overall?'),'sit'],
@@ -993,6 +1098,33 @@ const INT=[
     x(`Tu reparto hoy: ${p.ess}% obligatorios, ${p.inv}% inversión, ${p.met}% metas, ${p.deb}% deudas y ${p.oci}% ocio${inc?` sobre ${money(inc)}`:''}.`,`Your split today: ${p.ess}% essentials, ${p.inv}% investing, ${p.met}% goals, ${p.deb}% debt and ${p.oci}% leisure${inc?` on ${money(inc)}`:''}.`),
     x('Ábrelo en Mi radar, tarjeta "Piloto automático": ahí editas los porcentajes, eliges tus bolsillos y copias cada traslado.','Open it in My radar, "Autopilot" card: edit the percentages, choose your pockets and copy each transfer.')
   ].join('\n\n'),c:[[x('Mi plan de distribución','My distribution plan'),'plan'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
+{id:'sueldo',t:['Mi sueldo y qué hacer con él','My pay and what to do with it'],k:['mi sueldo','mi salario','sueldo','salario','neto','desprendible','nomina','quincena','mensualidad','me pagan','me llega','cuanto ahorrar','cuanto debo ahorrar','cuanto deberia ahorrar','ahorrar de mi','ahorro de mi','my salary','my pay','net pay','paycheck','pay stub','how much should i save','how much to save','take home'],f(){
+  const m=misFull(),inc=pilotInc();
+  if(!inc)return{t:x('Todavía no tengo tu sueldo. Calcúlalo en MiSueldo (toma un minuto) y vuelve: lo reparto contigo y te digo qué mover y adónde.','I do not have your pay yet. Calculate it in MiSueldo (it takes a minute) and come back: I will split it with you and tell you what to move and where.'),c:[[x('Abrir MiSueldo','Open MiSueldo'),'open-misueldo'],[x('Ver todos los temas','See all topics'),'menu']]};
+  const it=pilotItems(),lines=it.map(i=>`• ${i.n}: ${i.pct}% = ${money(i.amt)}`).join('\n');
+  const dd=m&&m.earned>0&&m.ded>0?x(`De ${money(m.earned)} devengados te descuentan ${money(m.ded)} (${Math.round(m.ded/m.earned*100)}%) y te llegan ${money(m.n)}.`,`Of ${money(m.earned)} earned, ${money(m.ded)} is withheld (${Math.round(m.ded/m.earned*100)}%) and you receive ${money(m.n)}.`):x(`Te llegan ${money(inc)} al mes.`,`You receive ${money(inc)} a month.`);
+  const nx=it.find(i=>i.id==='met'&&i.amt>0&&!PILOT.done[i.id])||it.find(i=>i.id!=='ess'&&i.amt>0&&!PILOT.done[i.id]);
+  return{t:[dd,x('Así lo repartiría tu piloto automático:','This is how your autopilot would split it:'),lines,nx?x('Primer paso de este mes: ','First step this month: ')+pilotStep(nx):x('Ya marcaste todos los pasos de este mes.','You have checked every step this month.'),x('Sobre cuánto ahorrar: la regla base es 15% a metas (fondo de emergencia, salud, pensión) y 15% a inversión. Sube la parte del fondo hasta tener 6 meses de ingreso.','On how much to save: the base rule is 15% to goals (emergency fund, health, pension) and 15% to investing. Raise the fund share until you have 6 months of income.')].join('\n\n'),c:[[x('Ajustar mi piloto','Adjust my autopilot'),'open-pilot'],[x('Mi plan de distribución','My distribution plan'),'plan'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
+{id:'liq',t:['Mi liquidación o despido','My severance or dismissal'],k:['liquidacion','despid','finiquito','indemniz','cesantia','renuncia','renunci','me echaron','sin trabajo','sin empleo','desempleo','perdi mi trabajo','perder mi trabajo','terminar mi contrato','terminacion de contrato','severance','laid off','layoff','lay off','fired','dismiss','unemploy','lost my job','quit my job'],f(){
+  const l=misLiq(),gas=C().m.gas;
+  const hd=l?x(`Tu análisis guardado en MiSueldo estima una liquidación de ${money(l.total)}${l.start&&l.end?` (${l.start} → ${l.end})`:''}.`,`Your analysis saved in MiSueldo estimates a settlement of ${money(l.total)}${l.start&&l.end?` (${l.start} → ${l.end})`:''}.`)
+    :x('Aún no tienes un análisis de liquidación guardado. En MiSueldo (Colombia) lo calculas con tus desprendibles y lo comparas con lo que te paguen.','You have no saved settlement analysis yet. In MiSueldo (Colombia) you can calculate it from your pay stubs and compare it with what you are paid.');
+  const cov=l&&gas>0?x(`Con tus gastos de ${money(gas)} al mes, eso cubre cerca de ${(l.total/gas).toFixed(1).replace('.',',')} meses.`,`With your monthly spending of ${money(gas)}, that covers about ${(l.total/gas).toFixed(1)} months.`):'';
+  return{t:[hd,cov,x('Orden sugerido: 1) fondo de emergencia, que es tu puente mientras llega otro ingreso; 2) deuda mala; 3) metas. Si quedaste sin ingreso, no uses toda la liquidación para pagar deudas.','Suggested order: 1) emergency fund, your bridge until new income arrives; 2) bad debt; 3) goals. If you are left without income, do not use the whole settlement to pay debt.'),x('Antes de firmar una liquidación, revísala con un abogado laboralista o con el Ministerio del Trabajo.','Before signing a settlement, review it with a labor lawyer or the Ministry of Labor.')].filter(Boolean).join('\n\n'),c:[l?[x('Ver el reparto sugerido','See the suggested split'),'open-liq']:[x('Abrir MiSueldo','Open MiSueldo'),'open-misueldo'],[x('Mi colchón','My cushion'),'col'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
+{id:'prima',t:['Prima, aguinaldo o bonificación','Bonus pay'],k:['prima','aguinaldo','bonificacion','calculo mi prima','calcular mi prima','calcular la prima','gratificacion','decimo tercer','sac','ptu','reparto de utilidades','christmas bonus','year-end bonus','thirteenth'],f(){
+  const inc=pilotInc();
+  return{t:[x('Esos pagos llegan en bloques: prima de servicios en Colombia, aguinaldo en México, gratificaciones en Perú. El monto exacto depende de tu país y de tu contrato.','These payments arrive in lumps: service bonus in Colombia, aguinaldo in Mexico, gratificaciones in Peru. The exact amount depends on your country and contract.'),
+    x('Si trabajas en Colombia, el análisis de liquidación de MiSueldo calcula tu prima con tus desprendibles.','If you work in Colombia, the settlement analysis in MiSueldo calculates your service bonus from your pay stubs.'),
+    x('Regla de Vigía: trátalo como un sueldo nuevo. Primero fondo de emergencia, luego deuda mala, luego metas. El ocio sale de tu ocio normal, no de la prima.','Vigía rule: treat it like a new paycheck. Emergency fund first, then bad debt, then goals. Leisure comes from your normal leisure budget, not from the bonus.')+(inc?x(` Como referencia, medio sueldo tuyo sería ${money(inc/2)}.`,` For reference, half of your monthly pay would be ${money(inc/2)}.`):'')].join('\n\n'),c:[[x('Recibí dinero extra','I received extra money'),'ext'],[x('Mi colchón','My cushion'),'col'],[x('Ver todos los temas','See all topics'),'menu']]};
+}},
+{id:'saludo',t:['Saludar','Say hello'],k:['hola','buenas','buenos dias','buen dia','buenas tardes','buenas noches','hey','saludos','que tal','hello','hi','good morning','good evening'],f(){
+  return{t:x('¡Hola! Soy tu copiloto. Puedo hablar de tu sueldo, tu plan de reparto, deudas, ahorro, liquidación o inversión. ¿Por dónde empezamos?','Hi! I am your copilot. I can talk about your pay, your split plan, debt, saving, severance or investing. Where do we start?'),c:chipsMain()};
+}},
+{id:'gracias',t:['Agradecer','Say thanks'],k:['gracias','muchas gracias','thanks','thank you','perfecto','genial','excelente','entendido','listo','ok','vale','got it'],f(){
+  return{t:x('Con gusto. Cuando quieras seguimos: elige un tema o cuéntame algo nuevo.','Happy to help. Whenever you want we continue: pick a topic or tell me something new.'),c:chipsMain()};
 }},
 {id:'sit',t:['¿Cómo voy en general?','How am I overall?'],k:['como voy','diagnostico','resumen','how am i','summary','situacion'],f(c){
   const a=axes(c.S).sort((p,q)=>p[2]-q[2]),fl=redFlags();
@@ -1112,7 +1244,7 @@ const INT=[
     x('¿La escribes?','Will you write it?')
   ].join('\n\n'),c:[[x('Inversiones','Investing'),'inv'],[x('Ver todos los temas','See all topics'),'menu']]};
 }},
-{id:'oci',t:['Cuánto gastar en ocio','How much to spend on leisure'],k:['ocio','fiesta','diversion','salir','vacaciones','paseo','leisure','fun','party','vacation','going out'],f(c){
+{id:'oci',t:['Cuánto gastar en ocio','How much to spend on leisure'],k:['ocio','fiesta','rumba','salidas','gasto mucho','gasto demasiado','gastos hormiga','antojos','compras impulsivas','restaurante','spend too much','impulse','eating out','nightlife','diversion','salir','vacaciones','paseo','leisure','fun','party','vacation','going out'],f(c){
   const hd=g('deu')>c.ing*3||(c.m.tot>0&&c.m.fix/c.m.tot>.25);
   const extra=redFlags().find(f=>f.cat==='oci');
   return{t:[
@@ -1122,7 +1254,7 @@ const INT=[
     x('¿Cuál eliges?','Which one do you choose?')
   ].filter(Boolean).join('\n\n'),c:[[x('Mis deudas','My debt'),'deu'],[x('Ver todos los temas','See all topics'),'menu']]};
 }},
-{id:'ext',t:['Recibí dinero extra','I received extra money'],k:['extra','bono','prima','herencia','premio','loteria','bonus','inherit','prize','windfall','lottery'],f(c){
+{id:'ext',t:['Recibí dinero extra','I received extra money'],k:['extra','bono','herencia','premio','loteria','bonus','inherit','prize','windfall','lottery'],f(c){
   return{t:[
     x('Regla de oro: todo ingreso extraordinario se asigna por escrito en los siguientes 7 días, antes de gastarlo.','Golden rule: all extra income gets a written plan within 7 days, before spending any of it.'),
     x(`Orden sugerido:\n${c.gap>0?`• Colchón: te faltan ${money(c.gap)}.\n`:''}${g('deu')>0?`• Deuda cara: debes ${money(g('deu'))}.\n`:''}• Inversión para tus metas de largo plazo.\n• Disfrute: reserva cerca de 10% para algo que recuerdes.`,`Suggested order:\n${c.gap>0?`• Cushion: you are ${money(c.gap)} short.\n`:''}${g('deu')>0?`• Expensive debt: you owe ${money(g('deu'))}.\n`:''}• Investing toward long-term goals.\n• Enjoyment: reserve about 10% for something memorable.`),
@@ -1149,7 +1281,7 @@ const INT=[
     x('¿La pregunta que más te falta responder es cuál?','Which question do you most need to answer?')
   ].join('\n\n'),c:[[x('Recibí dinero extra','I received extra money'),'ext'],[x('Ver todos los temas','See all topics'),'menu']]};
 }},
-{id:'hab',t:['Subir ingresos con habilidades','Raise income with skills'],k:['habilidad','habilidades','curso','ascenso','aumento','sueldo','ganar mas','skill','raise','promotion','learn','earn more'],f(){
+{id:'hab',t:['Subir ingresos con habilidades','Raise income with skills'],k:['habilidad','habilidades','curso','ascenso','aumento','aumento de sueldo','subir el sueldo','pedir aumento','subo mis ingresos','subir mis ingresos','aumentar mis ingresos','aumentar ingresos','mas ingresos','mas plata','ganar mas','how to earn more','increase my income','raise my income','increase income','skill','raise','promotion','learn','earn more'],f(){
   return{t:[
     x('Casi siempre, la inversión con mejor retorno eres tú. No el curso: la habilidad que el mercado paga.','Almost always, the best-return investment is you. Not the course: the skill the market pays for.'),
     x('Plan de 6 a 12 meses:\n• Mira ofertas de tu sector y anota qué habilidades piden y cuáles se pagan mejor.\n• Elige UNA sola y dedícale horas fijas a la semana.\n• Demuéstrala con un proyecto real, no solo con un certificado.\n• Con eso, pide un ascenso, cambia de cargo u ofrece un servicio aparte.\n• Mide el retorno.','6 to 12 month plan:\n• Look at job posts and note which skills they ask for and which pay most.\n• Pick ONE and give it fixed weekly hours.\n• Prove it with a real project, not just a certificate.\n• Then ask for a promotion, change roles or offer a side service.\n• Measure the return.'),
@@ -1207,10 +1339,23 @@ function respond(it,o){
   if(it.q&&o===undefined)return{t:tt(it.q),c:it.o.map((v,i)=>[tt(v),it.id,i])};
   return it.f(C(),o);
 }
+const kmatch=(t,k)=>{const n=nrm(k).trim();if(!n)return false;
+  return n.length<=3?new RegExp('(^|[^a-z0-9])'+n.replace(/[^a-z0-9 ]/g,'')+'([^a-z0-9]|$)').test(t):t.includes(n)};
 function routeFree(text){
   const t=nrm(text);let best=null,bs=0;
-  INT.forEach(i=>{if(!i.k)return;const sc=i.k.reduce((a,k)=>a+(t.includes(nrm(k))?1:0),0);if(sc>bs){bs=sc;best=i.id}});
+  INT.forEach(i=>{if(!i.k)return;let sc=0;
+    i.k.forEach(k=>{if(kmatch(t,k)){const n=nrm(k).trim();sc+=n.split(/\s+/).length*2-1+n.length/100}});
+    if(sc>bs){bs=sc;best=i.id}});
   return best;
+}
+const fallbackReply=()=>({t:x('No estoy seguro de haber entendido. Puedo ayudarte con tu sueldo, tu plan de reparto, deudas, ahorro, liquidación o inversión. Elige uno o cuéntame con otras palabras.','I am not sure I understood. I can help with your pay, your split plan, debt, saving, severance or investing. Pick one or tell me in other words.'),c:chipsMain()});
+function aiErrHint(e){
+  const m=String(e&&e.message||'');
+  if(/HTTP 401|HTTP 403/.test(m))return x('tu clave no es válida o no tiene permiso','your key is invalid or lacks permission');
+  if(/HTTP 429/.test(m))return x('superaste el límite o te quedaste sin saldo','you hit the rate limit or ran out of credit');
+  if(/HTTP 4\d\d/.test(m))return x('el proveedor rechazó la solicitud ('+m+')','the provider rejected the request ('+m+')');
+  if(/HTTP 5\d\d/.test(m))return x('el proveedor tiene un problema ahora mismo','the provider is having a problem right now');
+  return x('no hay conexión o el navegador bloqueó la solicitud','there is no connection or the browser blocked the request');
 }
 
 // ===================== IA =====================
@@ -1261,6 +1406,9 @@ function sysPrompt(){
   const PL=plan();
   if(PL.ing>0){lines.push('','DISTRIBUTION PLAN (rules you must apply; % of net monthly income):');PL.rows.forEach(r=>lines.push('- '+r.k+': actual '+money(r.v)+' vs target '+money(r.target)+' ('+Math.round(r.t*100)+'%)'));lines.push('- emergency fund: '+money(PL.emergencyNow)+' vs target 6 months of income '+money(PL.emergencyTarget),'- long-term investments: '+money(PL.longNow)+' vs minimum 2 months of income '+money(PL.longTarget),'- debt: bad '+money(PL.s.badD)+', good '+money(PL.s.prodD)+'. Rule: bad debt and investments cannot coexist unless the debt is the investment.','- property: payment cap 30% of fixed income; rent yield '+PL.s.yieldPct.toFixed(1)+'%/yr vs mortgage rate '+g('tHi')+'%')}
   if(PILOT.log.length){const l0=PILOT.log[0];lines.push('','AUTOPILOT: last registered split '+new Date(l0.ts).toISOString().slice(0,10)+' ('+l0.items.map(i=>i.id+' '+i.pct+'%').join(', ')+'); target split now '+PBUCK.map(b=>b[0]+' '+PILOT.pct[b[0]]+'%').join(', '))}
+  const mf=misFull(),lq=misLiq();
+  if(mf){lines.push('','PAY STUB (from the user\'s MiSueldo calculator'+(mf.per?', period '+mf.per:'')+'):','- Net pay received: '+range(mf.n));if(mf.earned>0)lines.push('- Gross earned: '+range(mf.earned)+'; withheld: '+range(mf.ded))}
+  if(lq)lines.push('','LATEST SEVERANCE ESTIMATE (MiSueldo, rough, general rules): '+range(lq.total)+(lq.start&&lq.end?' for '+lq.start+' to '+lq.end:''));
   lines.push('','DETECTED RED FLAGS (highest severity first):');
   if(fl.length){fl.forEach((f,i)=>lines.push((i+1)+'. [sev '+f.sev+'/2] '+f.msg+' → '+f.lever))}
   else lines.push('none detected');
@@ -1306,6 +1454,10 @@ function initChat(){
       `You told me your first goal is: ${goal.toLowerCase()}${when?', within '+when.toLowerCase():''}.${be?' And that you want to be '+be.toLowerCase()+'.':''} Let's go there.`
     ),d:Date.now()});
   }
+  const mf=misFull();
+  if(mf){
+    CHAT.push({r:'a',t:x(`Vi tu desprendible${mf.per?' de '+perLabel(mf.per):''}: te llegan ${money(mf.n)}${mf.earned>0?` de ${money(mf.earned)} devengados`:''}. ¿Lo repartimos o miramos algo puntual de tu sueldo?`,`I saw your pay stub${mf.per?' for '+perLabel(mf.per):''}: you receive ${money(mf.n)}${mf.earned>0?` out of ${money(mf.earned)} earned`:''}. Shall we split it or look at something specific about your pay?`),d:Date.now(),c:[[x('Repartir mi sueldo','Split my pay'),'sueldo'],[x('¿Cómo voy en general?','How am I overall?'),'sit']]});
+  }
   if(fl.length){
     const top=fl[0];
     CHAT.push({r:'a',t:`${top.msg} ${top.lever}`,d:Date.now()});
@@ -1321,6 +1473,9 @@ function initChat(){
 }
 async function handleChip(id,o){
   if(busy)return;
+  if(id==='open-misueldo'){location.href='./';return}
+  if(id==='open-pilot'){VIEW='pilot';render();scrollTo(0,0);return}
+  if(id==='open-liq'){SUELDO_MODE='liq';VIEW='sueldo';render();scrollTo(0,0);return}
   if(id==='menu'){
     CHAT.push({r:'u',t:x('Muéstrame los temas','Show me the topics'),d:Date.now()});
     CHAT.push({r:'a',t:x('Estos son los temas que cubro:','These are the topics I cover:'),d:Date.now(),c:INT.map(i=>[tt(i.t),i.id])});
@@ -1329,7 +1484,7 @@ async function handleChip(id,o){
   const it=INT.find(v=>v.id===id);
   if(!it){
     CHAT.push({r:'u',t:x('(mensaje)','(message)'),d:Date.now()});
-    CHAT.push({r:'a',t:x('No tengo una respuesta preparada para eso.','I do not have a prepared answer for that.'),d:Date.now(),c:chipsMain()});
+    const fb=fallbackReply();CHAT.push({r:'a',t:fb.t,d:Date.now(),c:fb.c});
     saveChat();render();return;
   }
   if(o!==undefined&&o!==null&&o!=='')o=+o;
@@ -1350,8 +1505,8 @@ async function sendUser(text){
   if(AI.k){await aiReply();}
   else{
     const id=routeFree(text);
-    if(id){const it=INT.find(v=>v.id===id);const r=it.f(C());CHAT.push({r:'a',t:r.t,d:Date.now(),c:r.c});}
-    else{CHAT.push({r:'a',t:x('No tengo una respuesta preparada para eso. Aquí van algunos temas.','I do not have a prepared answer for that. Here are some topics.'),d:Date.now(),c:chipsMain()});}
+    if(id){const it=INT.find(v=>v.id===id);const r=respond(it);CHAT.push({r:'a',t:r.t,d:Date.now(),c:r.c});}
+    else{const fb=fallbackReply();CHAT.push({r:'a',t:fb.t,d:Date.now(),c:fb.c});}
     saveChat();render();
   }
 }
@@ -1366,10 +1521,10 @@ async function aiReply(){
     CHAT.push({r:'a',t:reply,d:Date.now(),c:chipsMain()});
   }catch(e){
     CHAT=CHAT.filter(m=>!m.typing);
-    CHAT.push({r:'a',t:x(`No pude conectar con tu IA (${e.message}). Revisa tu clave en "Mis datos". Mientras tanto:`,`I could not reach your AI (${e.message}). Check your key in "My data". Meanwhile:`),d:Date.now()});
+    CHAT.push({r:'a',t:x(`No pude usar tu IA: ${aiErrHint(e)}. Revisa tu clave en «Historial y datos». Mientras tanto te respondo yo:`,`I could not use your AI: ${aiErrHint(e)}. Check your key in “History and data”. Meanwhile I will answer:`),d:Date.now()});
     const id=routeFree((CHAT.filter(m=>m.r==='u').slice(-1)[0]||{}).t||'');
-    if(id){const it=INT.find(v=>v.id===id);const r=it.f(C());CHAT.push({r:'a',t:r.t,d:Date.now(),c:r.c});}
-    else{CHAT.push({r:'a',t:x('No tengo una respuesta preparada para eso.','I do not have a prepared answer for that.'),d:Date.now(),c:chipsMain()});}
+    if(id){const it=INT.find(v=>v.id===id);const r=respond(it);CHAT.push({r:'a',t:r.t,d:Date.now(),c:r.c});}
+    else{const fb=fallbackReply();CHAT.push({r:'a',t:fb.t,d:Date.now(),c:fb.c});}
   }
   busy=false;saveChat();render();
 }
@@ -1382,9 +1537,8 @@ function head(){
 function renderTabs(active){
   return `<div class="view-tabs no-print">
     <button data-v="radar" aria-pressed="${active==='radar'}">${x('Mi radar','My radar')}</button>
-    <button data-v="chat" aria-pressed="${active==='chat'}">${x('Vigía','Vigía')}</button>
-    <button data-v="history" aria-pressed="${active==='history'}">${x('Historial','History')}</button>
-    <button data-v="data" aria-pressed="${active==='data'}">${x('Mis datos','My data')}</button>
+    <button data-v="chat" aria-pressed="${active==='chat'}">${x('Copiloto','Copilot')}</button>
+    <button data-v="data" aria-pressed="${active==='data'||active==='history'}">${x('Historial y datos','History and data')}</button>
   </div>`;
 }
 function renderCheckin(){
@@ -1460,6 +1614,7 @@ function renderQuiz(){
     <div class="bar"><i style="width:${(step+1)/gs.length*100}%"></i></div>
     <h2>${tt(t)}</h2>
     <p class="lead">${tt(l)}</p>
+    ${A.__ingMis&&qq.some(([id])=>id==='ing')?`<div class="mini">${x('Tu ingreso viene de tu desprendible en MiSueldo','Your income comes from your pay stub in MiSueldo')}${misFull()&&misFull().per?' ('+esc(perLabel(misFull().per))+')':''}. ${x('Puedes cambiarlo aquí abajo.','You can change it below.')}</div>`:''}
     ${A.__expensesDone&&hasGas?`<div style="background:var(--accbg);padding:10px 12px;border-radius:12px;margin-bottom:12px;font-size:.85rem">
       ${x('Tus gastos vienen de tu desglose: total mensual','Your expenses come from your breakdown: monthly total')} <b>${money(A.gas||0)}</b>${A.ess?', '+x('esenciales','essentials')+' <b>'+money(A.ess)+'</b>':''}.
       <button class="btn" data-a="exp-edit" style="margin-top:8px;padding:6px 10px;font-size:.8rem">${x('Editar desglose','Edit breakdown')}</button>
@@ -1551,10 +1706,12 @@ function renderRadar(){
     ${cta}
     <div class="card no-print"><div class="acts">
       <button class="btn s" data-a="save-reading">${x('Guardar esta lectura','Save this reading')}</button>
-      <button class="btn" data-a="edit-answers">${x('Editar respuestas','Edit answers')}</button>
-      <button class="btn" data-a="edit-expenses">${x('Mis gastos','My expenses')}</button>
-      <button class="btn" data-a="edit-purpose">${x('Mi brújula','My compass')}</button>
-      <button class="btn" data-a="print">${x('Imprimir','Print')}</button>
+      <details class="more"><summary class="btn">⋯ ${x('Editar','Edit')}</summary><div class="menu">
+        <button class="btn" data-a="edit-answers">${x('Editar respuestas','Edit answers')}</button>
+        <button class="btn" data-a="edit-expenses">${x('Mis gastos','My expenses')}</button>
+        <button class="btn" data-a="edit-purpose">${x('Mi brújula','My compass')}</button>
+        <button class="btn" data-a="print">${x('Imprimir','Print')}</button>
+      </div></details>
     </div>
     <p class="note" style="margin-top:12px">${x('Vigía es una herramienta de planificación y no reemplaza a un asesor financiero, legal o de salud.','Vigía is a planning tool and does not replace a financial, legal or health advisor.')}</p>
     </div>
@@ -1580,7 +1737,6 @@ function renderChat(){
     <div class="card">
       <div class="chat-bar">
         ${aiBadge}
-        <button class="btn" data-a="share-chat">${x('Compartir','Share')}</button>
         <button class="btn" data-a="new-chat">${x('Nueva','New')}</button>
       </div>
       <div class="chat-list">${msgs}</div>
@@ -1593,24 +1749,24 @@ function renderChat(){
   `;
   setTimeout(()=>{const list=document.querySelector('.chat-list');if(list)list.scrollTop=list.scrollHeight;const ci=$('ci');if(ci&&VIEW==='chat'&&!busy)ci.focus()},50);
 }
-function renderHistory(){
+function historyHTML(){
   const readings=H.slice().reverse();
   const convs=V.slice().reverse();
-  app.innerHTML=`
-    ${renderTabs('history')}
+  return `
     <div class="card">
       <h2>${x('Tus lecturas','Your readings')}</h2>
       ${readings.length?readings.map(r=>`<div class="reading"><h3>${r.d} · ${r.o} ${x('de 100','of 100')}</h3><p>${x('Punto más débil:','Weakest point:')} ${r.weak||'—'}</p></div>`).join(''):`<p class="lead">${x('Aún no hay lecturas guardadas.','No readings saved yet.')}</p>`}
     </div>
     <div class="card">
       <h2>${x('Conversaciones guardadas','Saved conversations')}</h2>
-      ${convs.length?convs.map((cv,i)=>`<div class="reading"><h3>${esc(cv.title||'Conversación')}</h3><p>${new Date(cv.id).toLocaleDateString(LG?'en':'es')} · ${cv.m.length} ${x('mensajes','messages')}</p><div class="acts" style="margin-top:8px"><button class="btn" data-a="open-conv" data-i="${V.length-1-i}">${x('Abrir','Open')}</button><button class="btn" data-a="share-conv" data-i="${V.length-1-i}">${x('Compartir','Share')}</button><button class="btn" data-a="del-conv" data-i="${V.length-1-i}">${x('Borrar','Delete')}</button></div></div>`).join(''):`<p class="lead">${x('Aún no hay conversaciones guardadas.','No conversations saved yet.')}</p>`}
+      ${convs.length?convs.map((cv,i)=>`<div class="reading"><h3>${esc(cv.title||'Conversación')}</h3><p>${new Date(cv.id).toLocaleDateString(LG?'en':'es')} · ${cv.m.length} ${x('mensajes','messages')}</p><div class="acts" style="margin-top:8px"><button class="btn" data-a="open-conv" data-i="${V.length-1-i}">${x('Abrir','Open')}</button><details class="more"><summary class="btn">⋯</summary><div class="menu"><button class="btn" data-a="share-conv" data-i="${V.length-1-i}">${x('Compartir','Share')}</button><button class="btn" data-a="del-conv" data-i="${V.length-1-i}">${x('Borrar','Delete')}</button></div></details></div></div>`).join(''):`<p class="lead">${x('Aún no hay conversaciones guardadas.','No conversations saved yet.')}</p>`}
     </div>
   `;
 }
 function renderData(){
   app.innerHTML=`
     ${renderTabs('data')}
+    ${historyHTML()}
     <div class="card">
       <h2>${x('Tus datos','Your data')}</h2>
       <p class="narrative">${x('Vigía no tiene servidores. Todo lo que escribes vive solo en este teléfono, en el almacenamiento del navegador.','Vigía has no servers. Everything you write lives only on this phone, in browser storage.')}</p>
@@ -1643,7 +1799,12 @@ function renderData(){
   `;
 }
 function render(){
+  if(VIEW==='history')VIEW='data';
+  renderCore();afterRender();
+}
+function renderCore(){
   head();
+  if(VIEW==='sueldo')return renderSueldo();
   if(VIEW==='checkin')return renderCheckin();
   if(VIEW==='profile')return renderProfile();
   if(VIEW==='purpose')return renderPurpose();
@@ -1653,7 +1814,6 @@ function render(){
   if(VIEW==='sim')return renderSim();
   if(VIEW==='radar')return renderRadar();
   if(VIEW==='chat')return renderChat();
-  if(VIEW==='history')return renderHistory();
   if(VIEW==='data')return renderData();
 }
 
@@ -1719,6 +1879,9 @@ app.addEventListener('click',e=>{
     save();render();return;
   }
   const a=b.dataset.a;
+  if(a==='sueldo-go'){leaveSueldo();return}
+  if(a==='sueldo-pilot'){leaveSueldo('pilot');return}
+  if(a==='use-mis-ing'){const m=misFull();if(m){A.ing=m.n;A.__ingMis=1;save();toast(x('Ingreso actualizado','Income updated'));render()}return}
   if(a==='to-purpose'){purStep=0;VIEW='purpose';render();scrollTo(0,0);return}
   if(a==='pur-next'){purStep++;if(purStep>=PURPOSE.length){VIEW='expenses';expReturn='quiz';render();scrollTo(0,0)}else render();return}
   if(a==='pur-back'){purStep--;if(purStep<0){VIEW='profile';purStep=0}render();scrollTo(0,0);return}
@@ -1762,6 +1925,7 @@ app.addEventListener('input',e=>{
     return;
   }
   const id=e.target.dataset.id;if(!id)return;
+  if(id==='ing')A.__ingMis=0;
   A[id]=e.target.type==='checkbox'?(e.target.checked?1:0):e.target.value;save();
   const f=$('f_'+id);if(f)f.textContent=A[id]?money(A[id]):'';
 });
@@ -1773,6 +1937,14 @@ $('hd').addEventListener('click',e=>{
   if(b){LG=b.dataset.l==='en'?1:0;ls.set('vigia-lang',b.dataset.l);render()}
 });
 
+(function arranque(){
+  const h=(location.hash||'').replace('#',''),m=misFull(),l=misLiq();
+  if(m){const mi=CTYS.indexOf(m.cty);if(mi>=0&&(!g('ing')||A.__ingMis)){A.mon=mi;A.ing=m.n;A.__ingMis=1;save()}}
+  if(h==='liquidacion'&&l){SUELDO_MODE='liq';VIEW='sueldo'}
+  else if(h==='sueldo'&&m){SUELDO_MODE='sueldo';VIEW='sueldo'}
+  else if(h==='sueldo'&&l){SUELDO_MODE='liq';VIEW='sueldo'}
+  else if(m&&!A.__done&&!EMO_SEL){SUELDO_MODE='sueldo';VIEW='sueldo'}
+})();
 render();
 </script>
 </body>

@@ -62,7 +62,7 @@ tr.t td{font-weight:700;border-bottom:0;padding-top:10px}
 footer{grid-column:1/-1;font-size:.78rem;color:var(--mut);padding-bottom:20px}
 label.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0}
 .chk input{width:auto}
-.brush{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.brush{margin:10px 0 8px}
 .brush button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:.8rem;cursor:pointer}
 .brush button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -88,8 +88,10 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0}
 .net b small{font-size:.8rem;font-weight:600;margin-left:6px;color:var(--mut)}
 .law-box{font-size:.85rem;color:var(--mut);line-height:1.6;background:#fff;padding:12px;border-radius:8px;border:1px solid var(--line);margin-top:12px}
 .hist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:.85rem}
-.hist-item button{border:0;background:none;cursor:pointer;font-size:1.1rem;color:var(--neg)}
-.hist-item button.load{color:var(--acc);margin-right:8px}
+.hist-item button{border:0;background:none;cursor:pointer;font:inherit;color:var(--neg)}
+.hist-item button.load{color:var(--ink);text-align:left;flex:1;padding:0}
+.hist-item button.load:hover strong{color:var(--acc)}
+.hist-item button.del{font-size:1.2rem;padding:0 4px;line-height:1}
 @media(max-width:820px){.wrap{grid-template-columns:1fr;gap:12px}.stub{position:static}.row[data-k=b]{grid-template-columns:1fr 100px auto}.row[data-k=b] .s{grid-column:1/3}}
 @media print{body{background:#fff}.no-print{display:none!important}.wrap{display:block;padding:0}.stub{box-shadow:none;padding:0;position:static}.cut{margin:14px 0 0;padding:16px 0 0}}
 
@@ -137,8 +139,8 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4
 .hint{line-height:1.45}
 
 .nav{gap:6px}
-.nav .btn{padding:8px 10px}
-.nav #jump{flex:1;min-width:130px}
+.nav .btn{padding:8px 14px;font-size:1.1rem;line-height:1}
+.nav #mt{flex:1;text-align:center;font-weight:600;text-transform:capitalize}
 #mt{font-size:1.1rem;font-weight:700}
 .cal{gap:5px}
 .c{border-radius:12px;transition:transform .1s,box-shadow .15s}
@@ -165,34 +167,37 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4
 .netbar>div>small{display:block;color:#C9CCE6;font-size:.7rem}
 .netbar b{font-size:1.15rem;font-family:'Montserrat',sans-serif}
 .netbar b small{font-size:.7rem;color:#C9CCE6;margin-left:4px}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .25s}
-.fab-b{border:0;border-radius:999px;background:var(--grad);color:#fff;padding:12px 18px 12px 14px;display:flex;gap:8px;align-items:center;font:inherit;font-weight:700;box-shadow:0 12px 26px -8px rgba(90,70,200,.65);cursor:pointer}
-.fab-b svg{width:22px;height:22px;flex:none}
 
-/* MODAL VIGÍA (Inicio-1.png) */
-.modal{position:fixed;inset:0;background:rgba(25,28,63,.75);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:20px}
-.modal-content{background:#fff;border-radius:20px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.4);position:relative;animation:pop .3s ease-out}
+/* Animación de entrada */
 @keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-.modal-img{width:100%;height:auto;display:block;background:var(--bg)} /* Se ajusta a la proporción de la imagen sin recortar */
-.modal-body{padding:24px;text-align:center}
-.modal-body h3{margin:0 0 10px;font-size:1.3rem;color:var(--navy);font-family:'Montserrat',sans-serif}
-.modal-body p{margin:0 0 20px;font-size:.95rem;color:var(--mut);line-height:1.5}
-.modal-actions{display:flex;gap:12px;justify-content:center}
-.modal-actions .btn{flex:1}
-.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.8);border:0;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:background .2s}
-.modal-close:hover{background:#fff}
 
 @media(min-width:821px){.netbar{display:none}}
 @media(max-width:820px){
   body{padding-bottom:84px}
   .stub{position:relative}
-  body.bar-on .fab{bottom:92px}
   .hero-row{flex-direction:column;text-align:center;gap:12px}
   .hero p{margin:0 auto}
   .hero-row>div:last-of-type{justify-content:center}
 }
-@media(max-width:560px){.fab-b span{display:none}.fab-b{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.more{position:relative;flex:0 0 auto}
+.more>summary{list-style:none;border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--mut);background:#fff;user-select:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{display:none}
+.more[open]>summary{background:var(--accbg);color:var(--acc)}
+.more .menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -12px rgba(25,28,63,.45);padding:6px;display:grid;gap:4px;min-width:150px}
+.more .menu .btn{border:0;text-align:left;border-radius:8px}
+.apps{display:flex;gap:6px;padding:10px 20px 0;max-width:100%}
+.apps a{color:#C9CCE6;text-decoration:none;font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.apps a[aria-current=page]{background:#fff;color:var(--navy);border-color:#fff}
+.vcta{display:block;margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--grad);color:#fff;text-decoration:none;box-shadow:0 14px 28px -16px rgba(91,99,234,.8);transition:transform .12s}
+.vcta:hover{transform:translateY(-1px)}
+.vcta b{display:block;font-size:1.05rem;font-family:'Montserrat',sans-serif}
+.vcta span{display:block;font-size:.85rem;opacity:.92;margin-top:4px}
+.vcta u{display:block;margin-top:8px;font-weight:700;text-decoration:none;font-size:.9rem}
+.tool{display:block;width:100%;margin-top:10px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:14px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.tool small{display:block;font-weight:400;color:var(--mut);margin-top:2px;font-size:.8rem}
+.tool:hover{border-color:var(--acc)}
 @media print{.stub::before{display:none}.net b{background:none;color:#2B4FB8;-webkit-text-fill-color:#2B4FB8}.net b small{-webkit-text-fill-color:#6A6E8E}.stub{border-radius:0}}
 </style>
 </head>
@@ -203,17 +208,17 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4
     <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
     <div style="display:flex;gap:8px"><select id="country" aria-label="País" style="width:auto"></select>
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button>
+      <button type="button" id="langB" data-l="en" aria-label="Language">EN</button>
     </div></div>
   </div>
+  <nav class="apps no-print" aria-label="Apps"><a href="./" aria-current="page">MiSueldo</a><a href="vigia.html">Vigía</a></nav>
 </header>
 
 <main class="no-print">
   <section>
     <h2 data-i="s_sal"></h2>
     <div class="inl">
-      <div><label for="base" data-i="base"></label><input id="base" type="number" inputmode="numeric" min="0" step="1000"></div>
-      <button type="button" class="btn" id="min" data-i="min"></button>
+      <div><label for="base" data-i="base"></label><input id="base" type="number" inputmode="numeric" min="0" step="1000"><p class="hint" id="minHint"></p></div>
     </div>
     <div class="g2" style="margin-top:12px">
       <div><label for="dias" data-i="days"></label><input id="dias" type="number" inputmode="numeric" min="1" max="30" value="30"></div>
@@ -233,26 +238,20 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4
         <div><label for="incp" data-i="incp"></label><input id="incp" type="number" min="0" max="100" step="0.01"></div>
       </div>
       <div class="nav">
-        <button type="button" class="btn" id="pw">‹ Sem</button>
-        <button type="button" class="btn" id="pm">‹ Mes</button>
-        <input type="date" id="jump" style="width:auto">
-        <button type="button" class="btn" id="nm">Mes ›</button>
-        <button type="button" class="btn" id="nw">Sem ›</button>
-        <button type="button" class="btn" id="today" data-i="today"></button>
+        <button type="button" class="btn" id="pm" aria-label="Mes anterior">‹</button>
+        <div id="mt" aria-live="polite"></div>
+        <button type="button" class="btn" id="nm" aria-label="Mes siguiente">›</button>
       </div>
-      <div id="mt" style="text-align:center;font-weight:600;margin:8px 0"></div>
       <div class="cal" id="cal"></div>
       <div class="ded" id="dayEd" hidden>
         <strong id="dt"></strong>
-        <div class="brush" id="brush" role="group">
-          <button type="button" data-b="W" aria-pressed="false" data-i="b_w"></button><button type="button" data-b="D" aria-pressed="false" data-i="b_d"></button><button type="button" data-b="P" aria-pressed="false" data-i="b_p"></button><button type="button" data-b="I" aria-pressed="false" data-i="b_i"></button><button type="button" data-b="" aria-pressed="false" data-i="b_a"></button>
-        </div>
+        <div class="brush"><label for="brushSel" data-i="b_t"></label><select id="brushSel"><option value="W" data-i="b_w"></option><option value="D" data-i="b_d"></option><option value="P" data-i="b_p"></option><option value="I" data-i="b_i"></option><option value="" data-i="b_a"></option></select></div>
         <div class="g2" style="grid-template-columns:repeat(3,1fr)">
           <div><label for="da" data-i="e_in"></label><input id="da" type="time"></div>
           <div><label for="db" data-i="e_out"></label><input id="db" type="time"></div>
           <div><label for="dk" data-i="brk"></label><input id="dk" type="number" min="0"></div>
         </div>
-        <div class="acts" style="margin-top:12px"><button type="button" class="btn" id="cpW" data-i="cp_w"></button><button type="button" class="btn" id="cpM" data-i="cp_m"></button></div>
+        <div style="margin-top:12px"><label for="cpSel" data-i="cp_t"></label><select id="cpSel"><option value="" data-i="cp_n"></option><option value="W" data-i="cp_w"></option><option value="M" data-i="cp_m"></option></select></div>
       </div>
       <div class="hll" id="hl"></div>
       <p class="hint" data-i="cal_h"></p><p class="hint" id="calS"></p>
@@ -319,30 +318,15 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4
       <div class="prov" id="prov"></div>
     </div>
     <div class="acts no-print">
-      <button type="button" class="btn solid" id="print" data-i="print"></button>
-      <button type="button" class="btn" id="copy" data-i="copy"></button>
-      <button type="button" class="btn" id="save" data-i="save"></button>
+      <button type="button" class="btn solid" id="save" data-i="save"></button>
+      <details class="more"><summary aria-label="Más acciones">⋯</summary><div class="menu"><button type="button" class="btn" id="print" data-i="print"></button><button type="button" class="btn" id="copy" data-i="copy"></button></div></details>
     </div>
   </div>
+  <a class="vcta no-print" id="vigiaGo" href="vigia.html#sueldo"><b data-i="cta_t"></b><span id="ctaD"></span><u data-i="cta_go"></u></a>
+  <div id="toolsSlot" class="no-print"></div>
 </aside>
 
 <footer class="no-print" data-i="foot"></footer>
-</div>
-
-<!-- MODAL DE ADVERTENCIA PARA VIGÍA -->
-<div id="vigiaPrompt" class="modal no-print" hidden>
-  <div class="modal-content">
-    <button type="button" class="modal-close" id="vigiaClose" aria-label="Cerrar">×</button>
-    <img src="inicio-1.png?v=2" alt="Cuestionario de estabilidad" class="modal-img">
-    <div class="modal-body">
-      <h3 data-i="vigia_t"></h3>
-      <p data-i="vigia_d"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn" id="vigiaCancel" data-i="vigia_cancel"></button>
-        <a href="vigia.html" class="btn solid" data-i="vigia_go"></a>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -477,7 +461,7 @@ function renderEd(){
   $('dayEd').hidden=!sel;if(!sel)return;
   const d=parse(sel),r=rec(sel);
   $('dt').textContent=fmtD(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(hn(d)?' ('+hn(d)+')':'');
-  document.querySelectorAll('#brush button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b?x.dataset.b===r.t:!r.t));
+  $('brushSel').value=r.t||'';
   $('da').value=r.a||$('t1').value;$('db').value=r.b||$('t2').value;$('dk').value=r.k!=null?r.k:$('brk').value;
 }
 function calCalc(vh,empStart){
@@ -506,7 +490,7 @@ function setCty(c){cty=c;$('country').value=c;$('base').value=K[c].min;$('incp')
 
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let lang=(navigator.language||'es').toLowerCase().startsWith('en')?'en':'es';
 try{lang=localStorage.getItem('lang')||lang}catch(e){}
 let bon=[],des=[];
@@ -520,9 +504,9 @@ function rows(el,arr,k){
 }
 function applyLang(){
   document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i).replace('{c}',K[cty].cur));
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(typeof v==='string')e.textContent=v.replace('{c}',K[cty].cur)});
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));renderCal();
+  const lb=$('langB');lb.dataset.l=lang==='es'?'en':'es';lb.textContent=lang==='es'?'EN':'ES';lb.setAttribute('aria-label',lang==='es'?'Cambiar a English':'Switch to Español');renderCal();
   $('dl-b').innerHTML=t('sugB').map(s=>`<option value="${s}">`).join('');
   $('dl-d').innerHTML=t('sugD').map(s=>`<option value="${s}">`).join('');
   
@@ -530,6 +514,7 @@ function applyLang(){
   $('hRN').previousElementSibling.textContent = t('hRN').replace('{nr}',k.nr*100);
   $('hRDF').previousElementSibling.textContent = t('hRDF').replace('{sr}',k.sun*100);
   $('hrs_note_dyn').textContent = t('hrs_note').replace('{n}',k.night);
+  $('minHint').textContent=(t('min_h')||'')+': '+money(k.min);
   $('lawContent').innerHTML = LAWS[lang][cty];
   
   rows('bonL',bon,'b');rows('desL',des,'d');calc();
@@ -537,7 +522,7 @@ function applyLang(){
 }
 function renderHist(){
   if(!history.length){$('histList').innerHTML=`<p class="hint">${lang==='es'?'No hay cálculos guardados.':'No saved calculations.'}</p>`;return}
-  $('histList').innerHTML=history.map((h,i)=>`<div class="hist-item"><div><strong>${h.cty} - ${h.period}</strong><br><small>${h.base} (${h.dias} días) - ${h.employee||'Sin nombre'}</small></div><div><button type="button" class="load" data-i="${i}">📂</button><button type="button" class="del" data-i="${i}">🗑️</button></div></div>`).join('');
+  $('histList').innerHTML=history.map((h,i)=>`<div class="hist-item"><button type="button" class="load" data-i="${i}" title="${lang==='es'?'Abrir':'Open'}"><strong>${esc(h.cty)} · ${esc(h.period)}</strong><br><small>${esc(h.base)} (${esc(h.dias)} ${lang==='es'?'días':'days'}) · ${esc(h.employee)||(lang==='es'?'Sin nombre':'No name')}</small></button><button type="button" class="del" data-i="${i}" aria-label="${t('del')}">×</button></div>`).join('');
 }
 function saveHist(){
   const item={cty,base:$('base').value,dias:$('dias').value,period:$('period').value,company:$('company').value,employee:$('employee').value,useCal:$('useCal').checked,startDate:$('startDate').value,t1:$('t1').value,t2:$('t2').value,brk:$('brk').value,wkh:$('wkh').value,incp:$('incp').value,bon:JSON.parse(JSON.stringify(bon)),des:JSON.parse(JSON.stringify(des)),mark:JSON.parse(JSON.stringify(mark))};
@@ -598,7 +583,8 @@ function calc(){
   $('hrs').innerHTML=x?`<h3>${t('hrs_d')}</h3><table><thead><tr><th>${t('wk')}</th><th>${t('wh')}</th><th>${t('wl')}</th><th>${t('wo')}</th></tr></thead><tbody>${wl.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="hint">${t('hsum').replace('{h}',x.hrs.toFixed(1)).replace('{o}',(x.hrs-x.oh).toFixed(1)).replace('{e}',x.oh.toFixed(1)).replace('{n}',fh(x.c.srn[0])).replace('{f}',fh(x.c.srf[0]))}</p>`:'';
   $('net').innerHTML=money(net)+'<small>'+k.cur+'</small>';$('netBox').classList.toggle('bad',net<0);
   // Vigía lee este neto para repartirlo (mismo dispositivo, sin servidores)
-  try{if(net>0)localStorage.setItem('misueldo-neto-v1',JSON.stringify({neto:Math.round(net),cty,period:$('period').value,t:Date.now()}))}catch(e){}
+  try{if(net>0)localStorage.setItem('misueldo-neto-v1',JSON.stringify({neto:Math.round(net),earned:Math.round(earned),ded:Math.round(ded),cty,period:$('period').value,t:Date.now()}))}catch(e){}
+  const cd=$('ctaD');if(cd)cd.textContent=net>0?(t('cta_d')||'').replace('{n}',money(net)):(t('cta_d0')||'');
   $('prov').innerHTML=`<strong>${t('prov')}</strong>`+k.pv.map(y=>`<div><span>${t(y[0])}</span><span>${money(R((y[2]?salDisplay-pDed+incPay+bs:pb)*y[1]))}</span></div>`).join('');
   window._txt=[t('stub'),$('company').value,$('employee').value,$('period').value,'',...L2.map(r=>`${r[0]}: ${r[1]?money(r[1]):'−'+money(r[2])}`),'',...(x?[t('hrs_d')].concat(wl.map(r=>`${r[0]}: ${r[1]} h / ${r[2]} h, ${t('wo')}: ${r[3]} h`),['']):[]),`${t('net')}: ${money(net)} ${k.cur}`].join('\n');
 }
@@ -617,38 +603,34 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('.x');
   if(x){const row=x.closest('.row');(row.dataset.k==='b'?bon:des).splice(+row.dataset.i,1);
     rows('bonL',bon,'b');rows('desL',des,'d');calc();}
-  if(e.target.classList.contains('load')){loadHist(+e.target.dataset.i)}
-  if(e.target.classList.contains('del')){history.splice(+e.target.dataset.i,1);localStorage.setItem('calcHistory',JSON.stringify(history));renderHist()}
+  const ld=e.target.closest('.hist-item .load'),dl=e.target.closest('.hist-item .del');
+  if(ld){loadHist(+ld.dataset.i)}
+  if(dl){history.splice(+dl.dataset.i,1);localStorage.setItem('calcHistory',JSON.stringify(history));renderHist()}
 });
 $('addB').onclick=()=>{bon.push({name:'',amount:'',sal:false});rows('bonL',bon,'b');calc()};
 $('addD').onclick=()=>{des.push({name:'',amount:''});rows('desL',des,'d');calc()};
-$('min').onclick=()=>{$('base').value=K[cty].min;calc()};
 $('useCal').onchange=calc;
 $('country').onchange=e=>setCty(e.target.value);
 $('period').addEventListener('input',()=>{renderCal();renderEd();calc()});
-$('jump').addEventListener('change',()=>{if($('jump').value){const d=parse($('jump').value);$('period').value=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal();calc()}});
 const shift=n=>{const[y,m]=per(),d=new Date(y,m-1+n,1);$('period').value=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal();calc()};
 $('pm').onclick=()=>shift(-1);$('nm').onclick=()=>shift(1);
-$('pw').onclick=()=>{const d=addD(parse($('period').value+'-01'),-7);$('period').value=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal();calc()};
-$('nw').onclick=()=>{const d=addD(parse($('period').value+'-01'),7);$('period').value=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal();calc()};
-$('today').onclick=()=>{$('period').value=new Date().toISOString().slice(0,7);renderCal();calc()};
+$('brushSel').onchange=()=>{if(!sel)return;const v=$('brushSel').value;mark[sel]=mark[sel]||{};if(v)mark[sel].t=v;else delete mark[sel].t;renderCal();renderEd();calc()};
 document.addEventListener('click',e=>{
-  const b=e.target.closest('#brush button');
-  if(b&&sel){const v=b.dataset.b;mark[sel]=mark[sel]||{};if(v)mark[sel].t=v;else delete mark[sel].t;renderCal();renderEd();calc()}
   const c=e.target.closest('.c');
   if(c&&!c.classList.contains('pre')){sel=c.dataset.d;renderCal();renderEd()}
 });
 ['da','db','dk'].forEach(id=>$(id).oninput=()=>{if(sel){mark[sel]=Object.assign(mark[sel]||{},{a:$('da').value,b:$('db').value,k:+$('dk').value||0});renderCal()}});
 const cp=days=>{const v={a:$('da').value,b:$('db').value,k:+$('dk').value||0};days.forEach(d=>{if(eff(d)==='W')mark[fmt(d)]=Object.assign(mark[fmt(d)]||{},v)});renderCal();calc()};
-$('cpW').onclick=()=>{if(sel){const w=mon(parse(sel));cp([...Array(7)].map((_,i)=>addD(w,i)))}};
-$('cpM').onclick=()=>{const[y,m]=per();cp([...Array(new Date(y,m,0).getDate())].map((_,i)=>new Date(y,m-1,i+1)))};
+$('cpSel').onchange=()=>{const v=$('cpSel').value;$('cpSel').value='';
+  if(v==='W'&&sel){const w=mon(parse(sel));cp([...Array(7)].map((_,i)=>addD(w,i)))}
+  if(v==='M'){const[y,m]=per();cp([...Array(new Date(y,m,0).getDate())].map((_,i)=>new Date(y,m-1,i+1)))}};
 
 $('print').onclick=()=>window.print();
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(window._txt);const b=$('copy'),o=b.textContent;b.textContent=t('copied');setTimeout(()=>b.textContent=o,1500)}catch(e){}
 };
 $('save').onclick=saveHist;
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}applyLang()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l==='en'?'en':'es';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()});
 
 $('country').innerHTML=Object.keys(K).map(c=>`<option value="${c}">${K[c].nm} (${K[c].cur})</option>`).join('');$('country').value=cty;$('base').value=K[cty].min;$('incp').value=K[cty].inc;
 $('period').value=new Date().toISOString().slice(0,7);
@@ -674,14 +656,13 @@ applyLang();
   const q=s=>document.querySelector(s);
 
   Object.assign(T.es,{title:'MiSueldo',sub:'Calcula tu sueldo neto y guarda tu desprendible. Gratis, sin registro; tus datos no salen de este dispositivo.',
-    fab:'Vigía',fab_t:'Vigía: Resistencia Financiera',fab_d:'Antes de entrar a Vigía, te invitamos a evaluar tu estabilidad financiera mediante un cuestionario rápido. ¿Podrás afrontar un imprevisto?',fab_go:'Hacer el cuestionario',fab_cancel:'Cancelar',
-    net_bar:'Neto a pagar',see:'Ver desprendible'});
+    net_bar:'Neto a pagar',see:'Ver desprendible',b_t:'Tipo de día',cp_t:'Copiar el horario de este día',cp_n:'Elegir…',min_h:'Salario mínimo',
+    cta_t:'¿Qué hago con este sueldo?',cta_d:'Neto de este mes: {n}. Vigía lo reparte y te dice qué mover y adónde.',cta_d0:'Calcula tu neto y Vigía lo reparte por ti.',cta_go:'Abrir Vigía →',
+    lq_t:'Análisis de liquidación',lq_d:'Cesantías, prima, vacaciones e indemnización. Solo Colombia.'});
   Object.assign(T.en,{title:'MiSueldo',sub:'Calculate your net pay and keep your pay stub. Free, no sign-up; your data stays on this device.',
-    fab:'Vigía',fab_t:'Vigía: Financial Resilience',fab_d:'Before entering Vigía, we invite you to evaluate your financial stability through a quick questionnaire. Could you face an unexpected event?',fab_go:'Take the questionnaire',fab_cancel:'Cancel',
-    net_bar:'Net pay',see:'See pay stub'});
-  
-  Object.assign(T.es, {vigia_t:'Vigía: Resistencia Financiera', vigia_d:'Antes de entrar a Vigía, te invitamos a evaluar tu estabilidad financiera mediante un cuestionario rápido. ¿Podrás afrontar un imprevisto?', vigia_go:'Ir al cuestionario', vigia_cancel:'Cancelar'});
-  Object.assign(T.en, {vigia_t:'Vigía: Financial Resilience', vigia_d:'Before entering Vigía, we invite you to evaluate your financial stability through a quick questionnaire. Could you face an unexpected event?', vigia_go:'Go to questionnaire', vigia_cancel:'Cancel'});
+    net_bar:'Net pay',see:'See pay stub',b_t:'Day type',cp_t:'Copy this day\'s schedule',cp_n:'Choose…',min_h:'Minimum wage',
+    cta_t:'What do I do with this pay?',cta_d:'This month\'s net: {n}. Vigía splits it and tells you what to move and where.',cta_d0:'Calculate your net pay and Vigía splits it for you.',cta_go:'Open Vigía →',
+    lq_t:'Settlement analysis',lq_d:'Severance, bonus, vacation and compensation. Colombia only.'});
 
   document.title='MiSueldo · Calculadora de salario neto';
 
@@ -700,20 +681,6 @@ applyLang();
   q('#nbGo').onclick=()=>q('#stub').scrollIntoView({behavior:'smooth',block:'start'});
   new IntersectionObserver(([e])=>{bar.classList.toggle('off',e.isIntersecting);document.body.classList.toggle('bar-on',!e.isIntersecting)}).observe(q('#stub'));
 
-  // Botón flotante hacia Vigía
-  const fab=document.createElement('div');fab.className='fab no-print';
-  fab.innerHTML='<button type="button" class="fab-b" id="fabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg><span data-i="fab"></span></button>';
-  document.body.append(fab);
-  
-  const btn=q('#fabBtn');
-  const modal=q('#vigiaPrompt');
-  
-  btn.onclick=()=>{modal.hidden=false};
-  q('#vigiaClose').onclick=()=>{modal.hidden=true};
-  q('#vigiaCancel').onclick=()=>{modal.hidden=true};
-  modal.onclick=(e)=>{if(e.target===modal)modal.hidden=true};
-
-  btn.setAttribute('aria-label', T.es.fab);
   applyLang();sync();
 })();
 </script>

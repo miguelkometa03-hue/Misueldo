@@ -5,7 +5,7 @@
 **Calcula tu sueldo neto, guarda tu desprendible y ordena tus finanzas.**
 Gratis, sin registro y sin servidores: tus datos no salen de tu dispositivo.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK_para_Android-3B6FE8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/miguelkometa03-hue/Misueldo/releases/latest/download/Misueldo.apk)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK_para_Android-3B6FE8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/miguelkometa03-hue/Misueldo/releases/latest/download/MiSueldo.apk)
 
 [![Última versión](https://img.shields.io/github/v/release/miguelkometa03-hue/Misueldo?label=versi%C3%B3n&color=5B46C8)](https://github.com/miguelkometa03-hue/Misueldo/releases/latest)
 [![Estrellas](https://img.shields.io/github/stars/miguelkometa03-hue/Misueldo?style=flat&color=3B6FE8)](https://github.com/miguelkometa03-hue/Misueldo/stargazers)
@@ -19,7 +19,7 @@ Gratis, sin registro y sin servidores: tus datos no salen de tu dispositivo.
 
 ## 📲 Descarga la app (Android)
 
-1. Entra a **[Releases](https://github.com/miguelkometa03-hue/Misueldo/releases/latest)** y descarga `Misueldo.apk`
+1. Entra a **[Releases](https://github.com/miguelkometa03-hue/Misueldo/releases/latest)** y descarga `MiSueldo.apk`
    (o usa el botón azul de arriba).
 2. Ábrelo desde tu teléfono. Android te pedirá permitir la instalación desde el navegador o el gestor de archivos que usaste: es normal, porque la app no viene de Google Play.
 3. Si Google Play Protect muestra un aviso por ser una app de fuente externa, puedes continuar con la instalación.
@@ -46,6 +46,7 @@ Más detalles para quien mantiene el proyecto: [`docs/PUBLICAR_APK.md`](docs/PUB
 Se abre desde MiSueldo y funciona en el mismo dispositivo.
 - **Brújula y radar:** un cuestionario sin juicio ("no es un examen, es un mapa") que arma tu radar de resistencia financiera, con pruebas de estrés y horizontes desde hoy hasta 20 años.
 - **Plan de distribución del salario:** referencia 55 % obligatorios, 15 % inversión, 15 % metas, 10 % deudas estratégicas o educación y 5 % ocio. Tú ajustas los porcentajes.
+- **Conectado a tu sueldo:** desde el desprendible de MiSueldo, un solo botón («¿Qué hago con este sueldo?») abre Vigía con tu neto ya cargado, un anillo animado con el reparto del mes y tu primer paso. El copiloto conoce tu desprendible y tu liquidación estimada y responde sobre sueldo, prima, despido y ahorro.
 - **Piloto automático asistido:** reparte tu neto, te dice qué mover y a qué bolsillo, y te deja copiar cada traslado. **Vigía no mueve dinero ni se conecta a bancos.**
 - **Consejos y simuladores:** fondo de emergencia, deuda mala frente a deuda buena, abono extra a deudas.
 - **Asesor conversacional:** responde con un árbol de respuestas sin conexión. Si quieres, conectas tu propia clave de API de IA; sin ella nada sale de tu teléfono.
@@ -68,7 +69,7 @@ Se abre desde MiSueldo y funciona en el mismo dispositivo.
 - Sin servidores, sin cuentas, sin cookies, sin analítica y sin publicidad.
 - Todo se guarda en el almacenamiento local de tu dispositivo (`localStorage`).
 - La única salida de datos es **opcional**: si en Vigía pones tu propia clave de IA, las preguntas del chat van a ese proveedor. Puedes decidir si incluyen tus cifras exactas.
-- Para llevar tus datos a otro teléfono, usa el respaldo en *Vigía → Mis datos*.
+- Para llevar tus datos a otro teléfono, usa el respaldo en *Vigía → Historial y datos*.
 
 ---
 

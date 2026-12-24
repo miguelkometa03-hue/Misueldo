@@ -3,7 +3,7 @@
 // - Archivos estáticos (js, imágenes, manifest): copia guardada y se actualiza en segundo plano.
 // - No toca peticiones a otros sitios ni POST (por ejemplo la IA de Vigía con tu propia clave).
 // - Funciona con hosts que redirigen /vigia.html a /vigia (Cloudflare Pages, Netlify, etc.).
-const CACHE_NAME = 'misueldo-v5';
+const CACHE_NAME = 'misueldo-v6';
 const PRECACHE = [
   '/',
   '/vigia.html',
