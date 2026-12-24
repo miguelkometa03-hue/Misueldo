@@ -19,6 +19,7 @@ Todo se guarda en el almacenamiento local de tu navegador o de la app (`localSto
 | Respuestas del cuestionario de Vigía | `vigia-v1` | Calcular tu radar y tu plan |
 | Conversaciones con Vigía | `vigia-chat-v1`, `vigia-conv-v1`, `vigia-h`, `vigia-emo` | Seguir donde quedaste |
 | Gastos y plan de distribución | `vigia-expenses-v1`, `vigia-pilot-v1` | Piloto automático y consejos |
+| Supuestos de la proyección (monto, años, tasas editadas) | `vigia-proj-v1` | Proyección frente a la inflación; se borra con «Borrar todos mis datos» |
 | Clave de tu proveedor de IA (opcional) | `vigia-ai` | Solo si tú la pones |
 
 Esos datos **no se envían a nadie** desde nuestra parte. Si borras los datos del sitio o desinstalas la app, desaparecen.

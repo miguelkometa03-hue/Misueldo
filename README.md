@@ -34,7 +34,8 @@ Más detalles para quien mantiene el proyecto: [`docs/PUBLICAR_APK.md`](docs/PUB
 ## 🧰 Qué incluye
 
 ### 💼 MiSueldo: calculadora de salario neto
-- **Cinco países:** 🇨🇴 Colombia, 🇲🇽 México, 🇦🇷 Argentina, 🇨🇱 Chile y 🇵🇪 Perú, con sus reglas laborales y su moneda.
+- **Nueve países:** 🇨🇴 Colombia, 🇲🇽 México, 🇦🇷 Argentina, 🇨🇱 Chile, 🇵🇪 Perú, 🇪🇨 Ecuador, 🇺🇾 Uruguay, 🇵🇦 Panamá y 🇨🇷 Costa Rica, con sus reglas laborales (verificadas el 24 dic 2026) y su moneda. El impuesto de renta no se modela.
+- **Proyección frente a la inflación (Vigía):** compara bolsillos/cuentas remuneradas, CDT o depósitos a plazo, bonos de gobierno y ETF diversificados en dinero de hoy. Habla de clases de instrumento, nunca de marcas; las tasas tienen fecha y las editas tú.
 - **Calendario real:** festivos de cada país, horario distinto para cada día, límite de horas semanales y fecha de inicio del empleo.
 - **Tipos de día:** laborado, descanso, permiso remunerado o no remunerado, incapacidad y licencia.
 - **Horas extra y recargos** con su detalle, bonificaciones y descuentos.

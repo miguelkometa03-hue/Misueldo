@@ -133,6 +133,11 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{padding:6px 4px
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.pj-f{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--mut);font-weight:600}.pj-f input,.pj-f select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+.pj-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.pj-r{padding:8px 0;border-top:1px solid var(--line)}.pj-r.mix{background:var(--accbg);border-radius:10px;padding:8px 10px;border:0;margin-top:6px}.pj-r1{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}.pj-r2{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mut);margin-top:2px;flex-wrap:wrap}.pj-op{font-size:.9rem;margin:8px 0;padding-left:10px;border-left:3px solid var(--accbg)}
+.pj-as{margin-top:12px}.pj-as summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--acc)}.pj-as .grid2{margin:10px 0}
+.pj-line{stroke-dasharray:1;stroke-dashoffset:1;animation:pjd 1.4s ease-out forwards}@keyframes pjd{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pj-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
 
 @media(max-width:560px){.roles{grid-template-columns:1fr}.ax{grid-template-columns:90px 1fr 32px}.emotions{grid-template-columns:1fr}.exp-row{grid-template-columns:1fr 1fr}.exp-row .chk,.exp-row .btn{justify-self:start}}
 @media print{.hero,.nav,.acts,.tabs,.view-tabs,.chat-input,.chat-bar,.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}.big{-webkit-text-fill-color:#2B4FB8}}
@@ -317,7 +322,7 @@ const G=[
  ['vneg',['Valor estimado del negocio','Estimated business value'],'m',['Opcional. Cuenta como patrimonio poco líquido.','Optional. Counts as illiquid wealth.']]],['ind','bus']],
 [['Oportunidades y moneda','Opportunities and currency'],['Qué tan rápido podrías actuar.','How fast you could act.'],[
  ['opo',['Monto de una oportunidad que no dejarías pasar','Amount of an opportunity you would not let pass'],'m',['Un negocio, un inmueble, un estudio. Vacío = 10 veces tu ingreso.','A business, a property, a course. Empty = 10 times your income.']],
- ['mon',['Moneda','Currency'],'s','',[['COP','MXN','ARS','CLP','PEN','USD'],['COP','MXN','ARS','CLP','PEN','USD']]]]]
+ ['mon',['Moneda','Currency'],'s','',[['COP','MXN','ARS','CLP','PEN','USD','UYU','CRC'],['COP','MXN','ARS','CLP','PEN','USD','UYU','CRC']]]]]
 ];
 
 let A={role:'emp',mon:0,__done:0,__expensesDone:0,pur_stop:[],pur_be:[],pur_get:'',pur_fear:'',pur_when:'',pur_change:[]};
@@ -336,7 +341,7 @@ try{Object.assign(AI,JSON.parse(ls.get(KA)||'{}'))}catch(e){}
 if(A.__done)VIEW='radar';
 else if(EMO_SEL)VIEW='profile';
 
-const CUR=()=>['COP','MXN','ARS','CLP','PEN','USD'][+A.mon||0];
+const CUR=()=>['COP','MXN','ARS','CLP','PEN','USD','UYU','CRC'][+A.mon||0];
 const money=n=>new Intl.NumberFormat(LG?'en':'es',{style:'currency',currency:CUR(),currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(Math.round(n));
 const mo=v=>{if(!isFinite(v))return x('sin límite','no limit');const s=(v>=24?v/12:v).toFixed(1);return (LG?s:s.replace('.',','))+(v>=24?x(' años',' years'):x(' meses',' months'))};
 const g=id=>+A[id]||0,cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
@@ -506,7 +511,7 @@ function renderPlanCard(){
 // ===================== PILOTO AUTOMÁTICO VIGÍA =====================
 // Idea: el dinero que no se separa solo, se gasta. Este módulo reparte el ingreso apenas llega
 // y guía cada traslado (ejecución asistida). Vigía NO mueve dinero ni guarda claves bancarias.
-const PILOT_KEY='vigia-pilot-v1',NETO_KEY='misueldo-neto-v1',CTYS=['CO','MX','AR','CL','PE'];
+const PILOT_KEY='vigia-pilot-v1',NETO_KEY='misueldo-neto-v1',CTY2MON=Object.assign(Object.create(null),{CO:0,MX:1,AR:2,CL:3,PE:4,EC:5,PA:5,UY:6,CR:7});
 // Tope de usura para crédito de consumo (Superfinanciera, % E.A.). Cambia cada mes: verifícalo.
 const USURA_REF={cons:29.27,per:'dic 2026'};
 const PBUCK=[
@@ -540,7 +545,7 @@ const ymNow=()=>new Date().toISOString().slice(0,7);
 // ---------- ingreso: Misueldo → cuestionario → manual ----------
 function misNeto(){
   try{const o=JSON.parse(localStorage.getItem(NETO_KEY)||'null');
-    if(o&&o.neto>0&&o.cty===CTYS[+A.mon||0])return{n:Math.round(o.neto),per:o.period||''}}catch(e){}
+    if(o&&o.neto>0&&CTY2MON[o.cty]===(+A.mon||0))return{n:Math.round(o.neto),per:o.period||''}}catch(e){}
   return null;
 }
 function incSource(){
@@ -753,7 +758,7 @@ function renderPilotCard(){
   const play=ANIM_KEY!=='r|'+inc;ANIM_KEY='r|'+inc;
   const segs=PBUCK.map(bk=>({n:tt(bk[1]),v:Math.round(inc*(+p[bk[0]]||0)/100)}));
   const srcTxt=src==='misueldo'&&m?x('De tu desprendible','From your pay stub')+(m.per?' · '+perLabel(m.per):''):src==='manual'?x('Ingreso editado por ti','Income edited by you'):src==='quiz'?x('Ingreso del cuestionario','Income from the questionnaire'):'';
-  const mism=m&&m.cty===CTYS[+A.mon||0]&&!A.__ingMis&&g('ing')>0&&Math.abs(g('ing')-m.n)/m.n>.02
+  const mism=m&&CTY2MON[m.cty]===(+A.mon||0)&&!A.__ingMis&&g('ing')>0&&Math.abs(g('ing')-m.n)/m.n>.02
     ?`<div class="mini">${x(`Tu cuestionario dice ${money(g('ing'))} y tu desprendible en MiSueldo ${money(m.n)}.`,`Your questionnaire says ${money(g('ing'))} and your pay stub in MiSueldo ${money(m.n)}.`)} <button class="btn sm" type="button" data-a="use-mis-ing">${x('Usar el de MiSueldo','Use the MiSueldo one')}</button></div>`:'';
   return`<div class="card"><h2>${x('Tu sueldo y el piloto automático','Your pay and the autopilot')}</h2>
     ${inc>0?`<p class="lead">${x('Separa tu sueldo apenas llega: lo que no se aparta, se gasta.','Set your pay aside as soon as it arrives: what is not set aside gets spent.')}</p>${ringBlock(segs,[x('al mes','per month'),inc,money(inc)],play)}`
@@ -769,7 +774,7 @@ let SUELDO_MODE='sueldo',ANIM_KEY='';
 const RING_COL=['#3B7BF4','#7A4EE1','#1F9D6B','#E6A23C','#E4577F'];
 function misFull(){
   try{const o=JSON.parse(ls.get(NETO_KEY)||'null');
-    if(o&&o.neto>0&&CTYS.includes(o.cty))return{n:Math.round(o.neto),earned:+o.earned||0,ded:+o.ded||0,cty:o.cty,per:/^\d{4}-\d{2}$/.test(o.period||'')?o.period:'',t:+o.t||0}}catch(e){}
+    if(o&&o.neto>0&&o.cty in CTY2MON)return{n:Math.round(o.neto),earned:+o.earned||0,ded:+o.ded||0,cty:o.cty,per:/^\d{4}-\d{2}$/.test(o.period||'')?o.period:'',t:+o.t||0}}catch(e){}
   return null;
 }
 function misLiq(){
@@ -1203,6 +1208,14 @@ const INT=[
     x('¿Cuál te suena más a ti?','Which one sounds more like you?')
   ].join('\n\n'),c:[[x('Volver a mi deuda','Back to my debt'),'deu'],[x('Ver todos los temas','See all topics'),'menu']]};
 }},
+{id:'rend',t:['Que mi dinero le gane a la inflación','Make my money beat inflation'],k:['le gane a la inflacion','ganarle a la inflacion','supere la inflacion','vencer la inflacion','rendimiento','rendimientos','proyeccion','proyectar','cdt','etf','etfs','bolsillo remunerado','cuenta remunerada','tasa de interes','inflacion','beat inflation','beat the inflation','yield','projection','savings account','high-yield','term deposit','certificate of deposit'],f(c){
+  const r=pjRates(),lr=pjReal(r.liq,r.inf),dr=pjReal(r.dep,r.inf);
+  return{t:[
+    x(`Referencia al ${r.asof} (${r.m}): inflación ${pj1(r.inf)}; bolsillo o cuenta remunerada ${pj1(r.liq)} (${pj1(lr)} real); CDT o depósito a plazo ${pj1(r.dep)} (${pj1(dr)} real). Son referencias con fecha: confírmalas con tu entidad.`,`Reference as of ${r.asof} (${r.m}): inflation ${pj1(r.inf)}; high-yield pocket or account ${pj1(r.liq)} (${pj1(lr)} real); term deposit ${pj1(r.dep)} (${pj1(dr)} real). Dated references: confirm them with your institution.`),
+    c.gap>0?x(`Primero tu colchón: te faltan ${money(c.gap)}. Va en la clase más líquida, no en plazos largos ni en ETF.`,`Cushion first: you are ${money(c.gap)} short. It goes in the most liquid class, not in long terms or ETFs.`):x('Orden que sigo: colchón líquido, luego deudas caras, luego plazos según cuándo necesites el dinero, y ETF diversificado solo para plazos largos.','The order I follow: liquid cushion, then expensive debt, then terms matched to when you need the money, and a diversified ETF only for long horizons.'),
+    x('Hablo de clases de instrumento, no de marcas ni entidades, y nada aquí es una promesa de rendimiento.','I speak in instrument classes, not brands or institutions, and nothing here is a promise of return.')
+  ].join('\n\n'),c:[...(A.__done?[[x('Abrir mi proyección','Open my projection'),'open-proj']]:[]),[x('Ver todos los temas','See all topics'),'menu']]};
+}},
 {id:'inv',t:['Inversiones','Investing'],k:['invertir','inversion','diversific','acciones','cdt','fondos','invest','stocks','diversif','portfolio'],q:['¿En cuánto tiempo necesitarás este dinero?','When will you need this money?'],o:[['Menos de 3 años','Under 3 years'],['De 3 a 10 años','3 to 10 years'],['Más de 10 años','Over 10 years']],f(c,o){
   const ref=[
     x('Plazo corto: prioriza liquidez y renta fija (80 a 100%). La renta variable puede caer 30% o más en un año y no tendrías tiempo de recuperarte.','Short horizon: prioritize liquidity and fixed income (80 to 100%). Equities can fall 30% or more in a year and you would have no time to recover.'),
@@ -1409,6 +1422,7 @@ function sysPrompt(){
   const mf=misFull(),lq=misLiq();
   if(mf){lines.push('','PAY STUB (from the user\'s MiSueldo calculator'+(mf.per?', period '+mf.per:'')+'):','- Net pay received: '+range(mf.n));if(mf.earned>0)lines.push('- Gross earned: '+range(mf.earned)+'; withheld: '+range(mf.ded))}
   if(lq)lines.push('','LATEST SEVERANCE ESTIMATE (MiSueldo, rough, general rules): '+range(lq.total)+(lq.start&&lq.end?' for '+lq.start+' to '+lq.end:''));
+  {const r=pjRates();lines.push('','MARKET REFERENCES for '+r.m+' (as of '+r.asof+'; some are estimates and may be outdated):','- Annual inflation: '+r.inf+'%  •  expected: '+r.infE+'%','- High-yield pocket/account ~'+r.liq+'%  •  term deposit ~'+r.dep+'%  •  government bonds ~'+r.gob+'% (effective annual)','- Real return = rate vs inflation. Explain by instrument CLASS (pocket, term deposit, government bonds, diversified ETF), never by brand or institution. Equities: global long-run real ~6.6% a year, but 30–50%+ drawdowns happen; not for money needed in under 3 years. Never promise returns.')}
   lines.push('','DETECTED RED FLAGS (highest severity first):');
   if(fl.length){fl.forEach((f,i)=>lines.push((i+1)+'. [sev '+f.sev+'/2] '+f.msg+' → '+f.lever))}
   else lines.push('none detected');
@@ -1474,6 +1488,7 @@ function initChat(){
 async function handleChip(id,o){
   if(busy)return;
   if(id==='open-misueldo'){location.href='./';return}
+  if(id==='open-proj'){VIEW='radar';render();const e=$('pjcard');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});return}
   if(id==='open-pilot'){VIEW='pilot';render();scrollTo(0,0);return}
   if(id==='open-liq'){SUELDO_MODE='liq';VIEW='sueldo';render();scrollTo(0,0);return}
   if(id==='menu'){
@@ -1660,6 +1675,157 @@ function renderPurposeCard(){
     <button class="btn" data-a="edit-purpose">${x('Revisar mi brújula','Review my compass')}</button>
   </div>`;
 }
+// ===================== PROYECCIÓN VS INFLACIÓN =====================
+// Clases de instrumento (nunca marcas, bancos ni tickers). Las tasas son REFERENCIAS con fecha: cambian cada semana.
+// v = verificado en fuente oficial o prensa económica el 2026-12-24; e = supuesto de Vigía que debes revisar.
+// inf = inflación anual vigente; infE = inflación esperada que se usa para proyectar; liq/dep/gob = % efectivo anual
+// (liquidez = cuenta o bolsillo remunerado; dep = CDT o depósito a plazo; gob = bono de gobierno en moneda local).
+// tl/td = retención aproximada sobre el rendimiento de liquidez/depósito (solo Colombia; verifícala).
+const MKT={asof:'2026-12-24',c:[
+ {m:'COP',inf:6.62,infE:5.43,pol:12.5,liq:8.4,dep:12.5,gob:12.0,tl:7,td:4,v:['inf','infE','pol','liq','dep'],src:'DANE (nov), Banco de la República (18 dic), Superfinanciera, prensa económica'},
+ {m:'MXN',inf:3.88,infE:3.9,pol:6.25,liq:5.8,dep:6.2,gob:6.3,tl:0,td:0,v:['inf','pol'],src:'INEGI (nov), Banxico (17 dic)'},
+ {m:'ARS',inf:31.9,infE:25,pol:null,liq:22,dep:25.7,gob:28,tl:0,td:0,v:['inf','dep'],src:'INDEC (nov), BCRA; plazo fijo ~23,1% TNA a 30 días = 25,7% E.A.'},
+ {m:'CLP',inf:4.8,infE:3.6,pol:4.75,liq:4.4,dep:4.9,gob:5.0,tl:0,td:0,v:['inf','infE','pol'],src:'INE (nov), Banco Central de Chile (15 dic)'},
+ {m:'PEN',inf:5.86,infE:3.5,pol:4.5,liq:3.3,dep:4.3,gob:5.0,tl:0,td:0,v:['inf','pol'],src:'INEI (nov), BCRP (dic)'},
+ {m:'USD',inf:2.0,infE:2.5,pol:null,liq:3.5,dep:4.0,gob:4.0,tl:0,td:0,v:['inf'],src:'INEC Ecuador (nov); tasas en USD son referencia'},
+ {m:'UYU',inf:5.04,infE:5.0,pol:null,liq:5.0,dep:6.0,gob:7.0,tl:0,td:0,v:['inf'],src:'INE Uruguay (nov); tasas sin verificar'},
+ {m:'CRC',inf:0.78,infE:2.0,pol:2.75,liq:2.0,dep:3.5,gob:4.0,tl:0,td:0,v:['inf','pol'],src:'INEC (nov), BCCR (26 nov)'}
+]};
+// Acciones diversificadas (referencia educativa, no promesa): retorno real anual por escenario. 6,6% es el promedio mundial 1900–2025
+// (UBS / London Business School, 2026); los otros son recortes prudentes. Los ETF ganan o pierden: el rango importa más que el promedio.
+const ETF_REAL={cons:1.5,base:4.0,opt:6.6};
+const PJK='vigia-proj-v1';
+let PJ=(()=>{try{const o=JSON.parse(ls.get(PJK)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
+if(!PJ.o||typeof PJ.o!=='object'||Array.isArray(PJ.o))PJ.o={};
+let PJ_SEEN=false;
+const pjSave=()=>ls.set(PJK,JSON.stringify(PJ));
+const pjRnd=v=>{if(!(v>0))return 0;const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));return Math.round(v/p)*p};
+const pjNum=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const pj1=n=>new Intl.NumberFormat(LG?'en':'es',{maximumFractionDigits:1,minimumFractionDigits:1}).format(n)+'%';
+const pjCompact=n=>new Intl.NumberFormat(LG?'en':'es',{notation:'compact',maximumFractionDigits:1}).format(n);
+function pjRates(){
+  const d=MKT.c[+A.mon||0],o=(PJ.o&&typeof PJ.o[d.m]==='object'&&PJ.o[d.m])||{};
+  const r={m:d.m,asof:MKT.asof,pol:d.pol,src:d.src,v:d.v,tl:'tl' in o?o.tl:d.tl,td:'td' in o?o.td:d.td};
+  ['inf','infE','liq','dep','gob'].forEach(k=>{r[k]=k in o?o[k]:d[k];r['d_'+k]=d[k]});
+  r.fee='fee' in o?o.fee:0.5;
+  return r}
+function pjDefaults(){
+  let ex=0;try{const c=C();ex=Math.max(0,(c.S.L||0)-c.T*c.m.burn)}catch(e){}
+  return{amt:pjRnd(ex),mo:pjRnd(g('ing')*.1),yrs:5,esc:'base'}}
+const pjReal=(n,inf)=>((1+n/100)/(1+inf/100)-1)*100;
+// Tasa efectiva neta por clase (después de retención/comisión aproximada)
+function pjNet(r,esc){
+  const etfNom=((1+ETF_REAL[esc]/100)*(1+r.infE/100)-1)*100-r.fee;
+  return{liq:r.liq*(1-r.tl/100),dep:r.dep*(1-r.td/100),gob:r.gob,etf:etfNom,cash:0}}
+// Valor en dinero de hoy: aporte mensual constante en términos reales, tasa mensual real = nominal / inflación esperada
+function pjSeries(nom,inf,amt,mo,yrs){
+  const rm=Math.pow((1+nom/100)/(1+inf/100),1/12)-1,out=[amt];let v=amt;
+  for(let i=1;i<=yrs*12;i++){v=v*(1+rm)+mo;out.push(v)}
+  return out}
+function pjMixW(yrs){return yrs<3?{liq:.3,dep:.4,gob:.3,etf:0}:yrs<=10?{liq:.1,dep:.25,gob:.25,etf:.4}:{liq:.05,dep:.15,gob:.2,etf:.6}}
+function pjCalc(){
+  const r=pjRates(),D=pjDefaults();
+  const amt=Math.max(0,pjNum('amt' in PJ?PJ.amt:D.amt)),mo=Math.max(0,pjNum('mo' in PJ?PJ.mo:D.mo));
+  const yrs=Math.max(1,Math.min(30,Math.round(pjNum('yrs' in PJ?PJ.yrs:D.yrs))||5)),esc=ETF_REAL[PJ.esc]!==undefined?PJ.esc:D.esc;
+  const nt=pjNet(r,esc),W=pjMixW(yrs),inf=r.infE;
+  const S={cash:pjSeries(0,inf,amt,mo,yrs)};
+  ['liq','dep','gob','etf'].forEach(k=>S[k]=pjSeries(nt[k],inf,amt,mo,yrs));
+  S.mix=S.cash.map((_,i)=>W.liq*S.liq[i]+W.dep*S.dep[i]+W.gob*S.gob[i]+W.etf*S.etf[i]);
+  const put=amt+mo*yrs*12;
+  return{r,amt,mo,yrs,esc,nt,W,S,put,inf}}
+const PJN={cash:['Efectivo sin rendimiento','Idle cash'],liq:['Bolsillo o cuenta remunerada','High-yield pocket or account'],dep:['CDT o depósito a plazo','Term deposit (CD)'],gob:['Bonos de gobierno','Government bonds'],etf:['ETF diversificado (escenario)','Diversified ETF (scenario)'],mix:['Mezcla de referencia','Reference mix']};
+const PJL={cash:['Efectivo','Cash'],liq:['Bolsillo','Pocket'],dep:['CDT / plazo','CD / term'],gob:['Bonos','Bonds'],etf:['ETF','ETF'],mix:['Mezcla','Mix']};
+const PJC={cash:'#8A8FAE',liq:'#3B6FE8',dep:'#7A4EE1',gob:'#C27B14',etf:'#1F8F5F',mix:'#1B1D3A'};
+function pjChart(P,play){
+  const W=360,H=250,L=46,R=72,T=12,B=28,pw=W-L-R,ph=H-T-B,keys=['cash','liq','dep','gob','etf','mix'];
+  const all=keys.flatMap(k=>P.S[k]);const mx=Math.max(...all,1)*1.04,mn=Math.min(...all,P.amt,0);
+  const X=i=>L+pw*i/(P.yrs*12),Y=v=>T+ph*(1-(v-mn)/((mx-mn)||1));
+  let g='';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#E2E4F0" stroke-width="1"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#6A6E8E">${pjCompact(v)}</text>`}
+  const step=P.yrs>12?Math.ceil(P.yrs/6):1;
+  for(let a=0;a<=P.yrs;a+=step)g+=`<text x="${X(a*12)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#6A6E8E">${a}${x(' a',' y')}</text>`;
+  const lines=keys.map(k=>{
+    const step2=P.yrs>10?3:1,d=P.S[k].map((v,i)=>({i,v})).filter(o=>o.i%step2===0||o.i===P.yrs*12).map((o,j)=>(j?'L':'M')+X(o.i).toFixed(1)+' '+Y(o.v).toFixed(1)).join('');
+    const w=k==='mix'?3:2,dash=k==='cash'?' stroke-dasharray="5 4"':'';
+    return`<path d="${d}" fill="none" stroke="${PJC[k]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash}${play&&k!=='cash'?' pathLength="1" class="pj-line"':''}/>`}).join('');
+  // etiquetas al final de cada línea, separadas al menos 13 px
+  const ends=keys.map(k=>({k,y:Y(P.S[k][P.yrs*12])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  const lab=ends.map(e=>`<text x="${L+pw+6}" y="${e.y+4}" font-size="11" font-weight="${e.k==='mix'?700:500}" fill="${PJC[e.k]}">${tt(PJL[e.k])}</text>`).join('');
+  const aria=x('Proyección en dinero de hoy a '+P.yrs+' años. ','Projection in today\'s money over '+P.yrs+' years. ')+keys.map(k=>tt(PJN[k])+': '+money(P.S[k][P.yrs*12])).join('; ');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" style="width:100%;height:auto;display:block">${g}${lines}${lab}</svg>`}
+function pjOpina(P){
+  const r=P.r,o=[],cur=r.m,rr=n=>pjReal(n,r.inf),b=P.nt;
+  const g0=g('deu')>0&&g('tde')>0;
+  if(g0)o.push(x(`Antes que cualquier inversión: tu deuda de consumo cuesta ${pj1(g('tde'))} al año. Ninguna clase de instrumento paga eso con seguridad; pagarla es el rendimiento más alto y sin riesgo que tienes.`,`Before any investment: your consumer debt costs ${pj1(g('tde'))} a year. No instrument class pays that with certainty; paying it off is your highest risk-free return.`));
+  let gap=0;try{gap=C().gap}catch(e){}
+  if(gap>0)o.push(x(`Tu colchón está ${money(gap)} por debajo de la meta. Ese dinero va en la clase más líquida (bolsillo o cuenta remunerada), no en plazos largos ni en ETF: su trabajo es estar disponible, no ganar más.`,`Your cushion is ${money(gap)} below goal. That money belongs in the most liquid class (high-yield pocket or account), not in long terms or ETFs: its job is to be available, not to earn more.`));
+  const lr=rr(r.liq),dr=rr(r.dep);
+  o.push(lr<0
+    ?x(`Hoy una cuenta remunerada paga ${pj1(r.liq)} y la inflación va en ${pj1(r.inf)}: pierde ${pj1(-lr)} de poder de compra al año. Úsala para lo que necesitas en menos de 12 meses, no como lugar permanente.`,`Today a high-yield account pays ${pj1(r.liq)} and inflation is ${pj1(r.inf)}: it loses ${pj1(-lr)} of purchasing power a year. Use it for what you need within 12 months, not as a permanent home.`)
+    :x(`Una cuenta remunerada a ${pj1(r.liq)} le gana a la inflación (${pj1(r.inf)}) por ${pj1(lr)} real. Sirve para liquidez; el plazo fijo sube ese rendimiento a cambio de inmovilizar el dinero.`,`A high-yield account at ${pj1(r.liq)} beats inflation (${pj1(r.inf)}) by ${pj1(lr)} real. Good for liquidity; a term deposit raises that yield in exchange for locking the money.`));
+  o.push(dr<0
+    ?x(`El depósito a plazo (${pj1(r.dep)}) hoy rinde por debajo de la inflación de los últimos 12 meses (${pj1(r.inf)}). Si la inflación baja como se espera (${pj1(r.infE)}), el rendimiento real mejora; si no, revisa instrumentos que ajustan por inflación.`,`The term deposit (${pj1(r.dep)}) now yields below trailing inflation (${pj1(r.inf)}). If inflation eases as expected (${pj1(r.infE)}), the real return improves; if not, look at inflation-indexed instruments.`)
+    :x(`El depósito a plazo (${pj1(r.dep)}) supera la inflación (${pj1(r.inf)}) por ${pj1(dr)} real. Una escalera (partir el monto en plazos de 3, 6 y 12 meses) te da liquidez escalonada y evita fijar toda la tasa en un solo día.`,`The term deposit (${pj1(r.dep)}) beats inflation (${pj1(r.inf)}) by ${pj1(dr)} real. A ladder (splitting the amount into 3, 6 and 12 month terms) staggers your liquidity and avoids locking the entire rate on one day.`));
+  if(cur==='COP')o.push(x('Colombia: el Banco de la República subió su tasa a 12,5% el 18 de dic; analistas del sondeo Fedesarrollo/BVC esperan ~11,5% a fin de 2027. Si las tasas bajan, un plazo fijo de 12 a 18 meses conserva la tasa de hoy; si suben, pierdes esa oportunidad. No es una predicción: es el riesgo de reinversión.','Colombia: the central bank raised its rate to 12.5% on 18 Dec; analysts in the Fedesarrollo/BVC survey expect ~11.5% by end-2027. If rates fall, a 12 to 18 month term keeps today\'s rate; if they rise, you miss that opportunity. Not a forecast: it is reinvestment risk.'));
+  if(cur==='ARS')o.push(x('Argentina: con inflación de 31,9% anual, los plazos fijos tradicionales todavía quedan cerca o por debajo de ella. Mira también instrumentos en pesos ajustados por inflación (CER/UVA) y entiende su riesgo antes de usarlos.','Argentina: with inflation at 31.9% a year, traditional term deposits still sit near or below it. Also look at peso instruments indexed to inflation (CER/UVA) and understand their risk before using them.'));
+  const y=P.yrs;
+  o.push(y<3
+    ?x(`Con ${y} año${y>1?'s':''} de plazo, las acciones no son para este dinero: un año malo puede restar 30% o más y no habría tiempo de recuperarlo. Mezcla de referencia: solo liquidez y renta fija.`,`With a ${y}-year horizon, equities are not for this money: one bad year can cost 30% or more and there is no time to recover. Reference mix: liquidity and fixed income only.`)
+    :y<=10
+    ?x(`Con ${y} años, una parte en ETF diversificado (mezcla de referencia: ~40%) puede aportar crecimiento real, pero acepta ver caídas de 20% a 40% en el camino. Si eso te haría vender, baja esa parte.`,`With ${y} years, a slice in a diversified ETF (reference mix: ~40%) can add real growth, but accept seeing 20% to 40% drops along the way. If that would make you sell, lower the slice.`)
+    :x(`Con ${y} años, el tiempo juega a favor de la renta variable diversificada (mezcla de referencia: ~60%), con aportes constantes y sin intentar adivinar el mejor día. Aun así, desde 1900 las acciones perdieron más de 70% real varias veces antes de recuperarse.`,`With ${y} years, time favors diversified equities (reference mix: ~60%), with steady contributions and no timing the best day. Even so, since 1900 stocks lost over 70% in real terms several times before recovering.`));
+  o.push(x('ETF: elige uno amplio y diversificado (muchos países y sectores) con costo anual bajo; evita apuestas en un solo sector o empresa. Si tu ETF cotiza en otra moneda, tu resultado también depende del tipo de cambio.','ETFs: choose a broad, diversified one (many countries and sectors) with a low annual cost; avoid single-sector or single-company bets. If your ETF trades in another currency, your result also depends on the exchange rate.'));
+  if(cur==='COP')o.push(x('Impuestos en Colombia: los intereses de CDT y cuentas pueden tener retención y parte del rendimiento que solo compensa inflación puede estar exenta (componente inflacionario). La retención varía según el producto y la regla puede cambiar: pregunta a tu banco y a tu contador. El GMF (4×1000) tiene exención hasta 350 UVT al mes en una cuenta marcada.','Taxes in Colombia: interest on CDs and accounts may carry withholding, and the part of yield that only offsets inflation may be exempt (inflation component). Withholding varies by product and rules can change: ask your bank and your accountant. The 4x1000 financial transactions tax is exempt up to 350 UVT a month on a designated account.'));
+  return o}
+function pjOut(P,play){
+  const rows=['cash','liq','dep','gob','etf','mix'].map(k=>{
+    const fin=P.S[k][P.yrs*12],gain=fin-P.put;
+    const rate=k==='cash'?0:k==='mix'?null:P.nt[k];
+    const rt=rate===null?'—':pj1(pjReal(rate,P.inf));
+    return`<div class="pj-r${k==='mix'?' mix':''}"><div class="pj-r1"><span><i class="pj-sw" style="background:${PJC[k]}"></i>${tt(PJN[k])}</span><b>${money(fin)}</b></div><div class="pj-r2"><span>${x('Real al año','Real a year')} ${rt}</span><span style="color:${gain<0?'var(--bad)':'var(--ok)'}">${x('Ganancia real','Real gain')} ${gain>=0?'+':''}${money(gain)}</span></div></div>`}).join('');
+  const idle=P.amt>0?x(`Si dejas ${money(P.amt)} quieto, en ${P.yrs} año${P.yrs>1?'s':''} su poder de compra baja a ${money(P.amt/Math.pow(1+P.inf/100,P.yrs))}.`,`If you leave ${money(P.amt)} idle, in ${P.yrs} year${P.yrs>1?'s':''} its purchasing power drops to ${money(P.amt/Math.pow(1+P.inf/100,P.yrs))}.`):'';
+  const ops=pjOpina(P).map(t=>`<p class="pj-op">${esc(t)}</p>`);
+  const op=ops.slice(0,4).join('')+(ops.length>4?`<details class="pj-as"><summary>${x('Ver más lecturas','More readings')} (${ops.length-4})</summary>${ops.slice(4).join('')}</details>`:'');
+  return`${pjChart(P,play)}
+    <p class="note">${x('Valores en dinero de hoy (ya descontada la inflación esperada de '+pj1(P.inf)+'). Tus aportes suben con la inflación. Línea de efectivo: lo que pierde el dinero sin rendir.','Values in today\'s money (expected inflation of '+pj1(P.inf)+' already removed). Your contributions rise with inflation. Cash line: what idle money loses.')}</p>
+    ${idle?`<div class="alert">${esc(idle)}</div>`:''}
+    <div class="pj-rows">${rows}</div>
+    <p class="note">${x('Aportado en total (dinero de hoy): ','Total contributed (today\'s money): ')}${money(P.put)} · ${x('Mezcla de referencia: ','Reference mix: ')}${Math.round(P.W.liq*100)}% ${x('bolsillo','pocket')}, ${Math.round(P.W.dep*100)}% ${x('plazo','term')}, ${Math.round(P.W.gob*100)}% ${x('bonos','bonds')}, ${Math.round(P.W.etf*100)}% ETF.</p>
+    <h3 style="margin:16px 0 4px">${x('Vigía opina','Vigía\'s take')}</h3>${op}`}
+function pjIn(id,val,lab,step,extra){return`<label class="pj-f"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="${step||'any'}" value="${esc(val)}" data-pj="${id}"${extra||''}></label>`}
+function renderProjCard(play){
+  const P=pjCalc(),r=P.r,D=pjDefaults();
+  const ver=k=>r.v.includes(k)?'':' *';
+  const ov=k=>pjIn(k,+(r[k]).toFixed(2),{inf:x('Inflación actual %','Current inflation %'),infE:x('Inflación esperada %','Expected inflation %'),liq:x('Bolsillo %','Pocket %'),dep:x('CDT o plazo %','CD or term %'),gob:x('Bonos %','Bonds %'),fee:x('Costo ETF %/año','ETF cost %/yr'),tl:x('Retención bolsillo %','Pocket withholding %'),td:x('Retención plazo %','Term withholding %')}[k]+ver(k),'0.1');
+  const escLab={cons:x('Conservador','Conservative'),base:x('Base','Base'),opt:x('Optimista','Optimistic')};
+  return`<div class="card" id="pjcard">
+    <h2>${x('Proyección: ¿le ganas a la inflación?','Projection: do you beat inflation?')}</h2>
+    <p class="lead">${x('Compara cuatro clases de instrumento y una mezcla de referencia en dinero de hoy. Tasas de '+r.m+' al '+r.asof+'; cámbialas cuando quieras, todo se calcula aquí en tu dispositivo.','Compares four instrument classes and a reference mix in today\'s money. '+r.m+' rates as of '+r.asof+'; change them whenever you like, everything is computed here on your device.')}</p>
+    <div class="grid2">
+      ${pjIn('amt',P.amt,x('Dinero que puedes invertir ('+r.m+')','Money you can invest ('+r.m+')'),'any')}
+      ${pjIn('mo',P.mo,x('Aporte mensual','Monthly contribution'),'any')}
+      ${pjIn('yrs',P.yrs,x('Años (1 a 30)','Years (1 to 30)'),'1',' max="30"')}
+      <label class="pj-f"><span>${x('Escenario ETF','ETF scenario')}</span><select data-pj="esc">${Object.keys(ETF_REAL).map(k=>`<option value="${k}"${k===P.esc?' selected':''}>${escLab[k]} (${pj1(ETF_REAL[k])} ${x('real','real')})</option>`).join('')}</select></label>
+    </div>
+    <div id="pjout" style="margin-top:12px">${pjOut(P,play)}</div>
+    <details class="pj-as"><summary>${x('Supuestos y fuentes (editables)','Assumptions and sources (editable)')}</summary>
+      <div class="grid2">${['inf','infE','liq','dep','gob','fee'].map(ov).join('')}${r.m==='COP'?ov('tl')+ov('td'):''}</div>
+      <p class="note">${x('* = supuesto de Vigía sin verificar: reemplázalo con la tasa que te ofrecen. Fuentes al '+r.asof+': '+r.src+'. Los ETF usan retorno real por escenario (promedio mundial de acciones 1900–2025: 6,6% real anual; bonos: 1,6%; UBS/LBS 2026). No son promesas.','* = unverified Vigía assumption: replace it with the rate you are actually offered. Sources as of '+r.asof+': '+r.src+'. ETFs use a real return per scenario (global equity average 1900–2025: 6.6% real a year; bonds: 1.6%; UBS/LBS 2026). Not promises.')}</p>
+      <button class="btn sm" type="button" data-a="pj-reset">${x('Restablecer valores','Reset values')}</button>
+    </details>
+    <p class="disc" style="margin:12px 0 0">${x('Educativo, no es asesoría financiera ni recomendación de un producto. No modela comisiones de intermediarios, impuestos completos, tipo de cambio ni riesgo de crédito; los ETF pueden perder dinero. Las tasas cambian: confírmalas con tu entidad.','Educational, not financial advice or a product recommendation. Does not model intermediary fees, full taxes, exchange rates or credit risk; ETFs can lose money. Rates change: confirm them with your institution.')}</p>
+  </div>`}
+
+const PJ_KEYS=['inf','infE','liq','dep','gob','fee','tl','td'];
+app.addEventListener('input',e=>{
+  const k=e.target.dataset&&e.target.dataset.pj;if(!k)return;
+  if(k==='amt'||k==='mo'||k==='yrs'||k==='esc')PJ[k]=e.target.value;
+  else if(PJ_KEYS.includes(k)){const cur=MKT.c[+A.mon||0].m;if(!PJ.o[cur]||typeof PJ.o[cur]!=='object')PJ.o[cur]={};PJ.o[cur][k]=pjNum(e.target.value)}
+  else return;
+  pjSave();const out=$('pjout');if(out)out.innerHTML=pjOut(pjCalc(),false);
+});
+
 function renderRadar(){
   const S0=proj(0),S=proj(HZ[hz][0]),now=axes(S0),a=axes(S),c=C();
   const avg=v=>v.length?Math.round(v.reduce((s,r)=>s+r[2],0)/v.length):0;
@@ -1701,7 +1867,7 @@ function renderRadar(){
     ${narr?`<div class="card"><p class="narrative">${narr}</p></div>`:''}
     ${renderDiagnosis()}
     <div class="card">${body}</div>
-    ${a.length?renderPlanCard()+renderPilotCard()+renderAdvice(3):''}
+    ${a.length?renderPlanCard()+renderPilotCard()+renderProjCard(!PJ_SEEN&&(PJ_SEEN=true))+renderAdvice(3):''}
     ${stress}
     ${cta}
     <div class="card no-print"><div class="acts">
@@ -1846,7 +2012,7 @@ function resetAll(){
   if(!confirm(x('¿Borrar todas tus respuestas, conversaciones, lecturas y gastos de este dispositivo?','Delete all your answers, conversations, readings and expenses from this device?')))return;
   A={role:'emp',mon:0,__done:0,__expensesDone:0,pur_stop:[],pur_be:[],pur_get:'',pur_fear:'',pur_when:'',pur_change:[]};
   CHAT=[];V=[];H=[];EXPENSES=[];EMO_SEL=null;VIEW='checkin';step=0;hz=0;purStep=0;
-  ls.set('vigia-v1','{}');ls.set('vigia-chat-v1','[]');ls.set('vigia-conv-v1','[]');ls.set('vigia-h','[]');ls.set('vigia-expenses-v1','[]');ls.set('vigia-emo','');PILOT=PDEF();ls.set(PILOT_KEY,'{}');syncDist();
+  ls.set('vigia-v1','{}');ls.set('vigia-chat-v1','[]');ls.set('vigia-conv-v1','[]');ls.set('vigia-h','[]');ls.set('vigia-expenses-v1','[]');ls.set('vigia-emo','');PJ={o:{}};ls.set(PJK,'{}');PILOT=PDEF();ls.set(PILOT_KEY,'{}');syncDist();
   toast(x('Todo borrado','All deleted'));render();
 }
 function toast(msg){
@@ -1901,6 +2067,7 @@ app.addEventListener('click',e=>{
   if(a==='new-chat'){newConversation();return}
   if(a==='open-conv'){CHAT=V[+b.dataset.i].m.slice();saveChat();VIEW='chat';render();return}
   if(a==='del-conv'){if(confirm(x('¿Borrar esta conversación?','Delete this conversation?'))){V.splice(+b.dataset.i,1);saveV();render()}return}
+  if(a==='pj-reset'){PJ={o:{}};pjSave();render();return}
   if(a==='save-reading'){saveReading();return}
   if(a==='edit-answers'){step=0;VIEW='quiz';render();return}
   if(a==='print'){print();return}
@@ -1939,7 +2106,7 @@ $('hd').addEventListener('click',e=>{
 
 (function arranque(){
   const h=(location.hash||'').replace('#',''),m=misFull(),l=misLiq();
-  if(m){const mi=CTYS.indexOf(m.cty);if(mi>=0&&(!g('ing')||A.__ingMis)){A.mon=mi;A.ing=m.n;A.__ingMis=1;save()}}
+  if(m){const mi=CTY2MON[m.cty];if(mi!==undefined&&(!g('ing')||A.__ingMis)){A.mon=mi;A.ing=m.n;A.__ingMis=1;save()}}
   if(h==='liquidacion'&&l){SUELDO_MODE='liq';VIEW='sueldo'}
   else if(h==='sueldo'&&m){SUELDO_MODE='sueldo';VIEW='sueldo'}
   else if(h==='sueldo'&&l){SUELDO_MODE='liq';VIEW='sueldo'}
