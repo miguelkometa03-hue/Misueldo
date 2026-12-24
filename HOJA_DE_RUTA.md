@@ -11,7 +11,7 @@ Cada objetivo dice **qué se encontró**, **qué se hará** y el **esfuerzo** (S
 |---|---|
 | Archivos de código | 2 páginas HTML con todo adentro: `index.html` (721 líneas, 54 KB) y `vigia.html` (1.778 líneas, 161 KB), más `misueldo-liquidacion.js` |
 | Reglas laborales | Constantes escritas dentro de `index.html` (objeto `K`), una sola versión por país |
-| Países | 5: Colombia, México, Argentina, Chile y Perú |
+| Países | 9: Colombia, México, Argentina, Chile, Perú, Ecuador, Uruguay, Panamá y Costa Rica (actualizado 24 dic 2026) |
 | Controles en pantalla | `index.html`: 28 botones y 26 campos. `vigia.html`: 51 botones y 31 campos |
 | Gráficas animadas | Solo el radar de Vigía |
 | Pruebas automáticas | Ninguna |
@@ -157,3 +157,17 @@ GitHub Actions que corra las pruebas de cálculo (por país y por fecha) y las d
 
 - **Licencia.** Hoy "uso libre" sin archivo; sin `LICENSE` nadie tiene permiso explícito de reutilizar el código.
 - **Alcance de Vigía.** Mientras Vigía no mueva dinero ni se conecte a bancos, no hay datos financieros de terceros que proteger. Si la Fase 2 del Piloto avanza, hay que revisar con un abogado la custodia de fondos y las reglas contra el lavado de activos antes de escribir una línea.
+
+---
+
+## Actualización 24 dic 2026: qué falta para un asesor que respeten los economistas
+
+Ya existe: proyección en dinero de hoy, clases de instrumento (sin marcas), tasas con fecha y editables, escenarios para ETF. Lo que sigue, por prioridad:
+
+1. **Proceso de datos:** actualizar `MKT` (tasas, inflación, fecha) cada mes, con fuente enlazada y marca de «verificado / supuesto». Idealmente un archivo `mercado.json` separado que se pueda actualizar sin tocar el código.
+2. **Perfil de idoneidad:** cuestionario de tolerancia al riesgo y de capacidad de pérdida antes de sugerir cualquier mezcla con renta variable.
+3. **Rendimientos netos reales:** impuestos completos por país (retención, renta, GMF), comisiones y tipo de cambio para ETF en otra moneda.
+4. **Rangos en vez de un solo número:** simulación de miles de trayectorias (Monte Carlo) y peor caso, no solo un escenario.
+5. **Instrumentos indexados a la inflación** (UVR, UDI, UF, CER) con rendimiento real, y bonos de gobierno con tasa verificada.
+6. **Validación externa:** pruebas automáticas con casos resueltos a mano, revisión de un contador y de un asesor registrado, y aviso legal claro por país.
+7. **Diseño del hábito:** recordatorios de aportes y revisión trimestral; lo que más mejora resultados es la constancia.
